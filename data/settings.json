@@ -10,19 +10,34 @@
   },
   "contacts": [
     {
-      "role": "Professor of Military Science (PMS)",
-      "name": "Placeholder",
-      "email": ""
+      "role": "Professor of Military Science",
+      "name": "MAJ Adam Crawford",
+      "email": "accrawford@moreheadstate.edu"
     },
     {
-      "role": "Cadet Battalion Commander",
-      "name": "Placeholder",
-      "email": ""
+      "role": "Senior Military Science Instructor",
+      "name": "MSG Martae Andrews",
+      "email": "mlandrews@moreheadstate.edu"
     },
     {
-      "role": "Cadet S3 (Operations)",
-      "name": "Placeholder",
-      "email": ""
+      "role": "Assistant Professor of Military Science",
+      "name": "CPT Herbert Butcher",
+      "email": "hrbutcher@moreheadstate.edu"
+    },
+    {
+      "role": "Military Science Instructor",
+      "name": "Mr. Gregory Lehman",
+      "email": "galehman@moreheadstate.edu"
+    },
+    {
+      "role": "Recruiting Operations Officer",
+      "name": "Mr. Farley Purvis",
+      "email": "fj.purvis@moreheadstate.edu"
+    },
+    {
+      "role": "University Administrative Assistant",
+      "name": "Mr. Joey Bryant",
+      "email": "rjbryant@moreheadstate.edu"
     }
   ],
   "links": [
