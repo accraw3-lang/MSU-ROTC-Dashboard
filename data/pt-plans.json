@@ -1,47 +1,5 @@
 [
   {
-    "weekOf": "2026-12-07",
-    "theme": "Taper & Recovery (Finals Prep)",
-    "days": [
-      {
-        "day": "Monday",
-        "time": "0700-0800",
-        "location": "Field House",
-        "focus": "Strength",
-        "plan": [
-          "Dynamic warm-up (10 min)",
-          "Deadlift 5x5 @ 70%",
-          "Hand-release push-ups 4x max",
-          "Plank 3x1:00",
-          "Cool-down / stretch"
-        ]
-      },
-      {
-        "day": "Wednesday",
-        "time": "0700-0800",
-        "location": "Track",
-        "focus": "Endurance",
-        "plan": [
-          "Warm-up 800m jog",
-          "4 x 800m @ 2-mile goal pace, 2:00 rest",
-          "Cool-down 800m"
-        ]
-      },
-      {
-        "day": "Friday",
-        "time": "0700-0800",
-        "location": "Field House",
-        "focus": "AFT Events",
-        "plan": [
-          "Sprint-drag-carry practice x3",
-          "Mobility circuit",
-          "Team sport (20 min)"
-        ]
-      }
-    ],
-    "notes": "Optional PT during finals week. Hydrate."
-  },
-  {
     "weekOf": "2026-12-14",
     "theme": "Winter Break Individual PT (week 1 of 4)",
     "days": [
