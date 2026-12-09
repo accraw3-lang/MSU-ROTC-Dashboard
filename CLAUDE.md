@@ -3,7 +3,7 @@
 This repo is a static GitHub Pages site. **All content lives in `/data/*.json`.**
 The layout (`index.html`, `assets/style.css`, `assets/app.js`) should almost never change.
 
-Live site: https://accraw3-lang.github.io/msu-rotc-dashboard/
+Live site: https://accraw3-lang.github.io/MSU-ROTC-Dashboard/
 
 ## Golden rules for edits
 1. To change what the site *says*, edit only the matching file in `/data`. Do not touch `index.html` or `assets/` unless the user explicitly asks for a layout or feature change.
