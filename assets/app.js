@@ -323,6 +323,19 @@
     fillSelect($("woPick"), w.map(function (x, i) { return { value: String(i), label: x.name }; }), true);
     fillSelect($("woCadet"), [{ value: "", label: "All cadets (leaderboard)" }].concat(arr(D.cadets).map(function (c) { return { value: c.id, label: c.name }; })), true);
   }
+  function renderWorkoutLibrary() {
+    var list = arr((D.workouts || {}).workouts);
+    $("woLibrary").innerHTML = list.map(function (w) {
+      var lines = arr(w.details);
+      var body = lines.length ? '<div class="wo-lines">' + lines.map(function (l) {
+        l = String(l == null ? "" : l);
+        if (!l.trim()) return '<div class="wo-gap"></div>';
+        return /:$/.test(l.trim()) ? "<div><strong>" + esc(l) + "</strong></div>" : "<div>" + esc(l) + "</div>";
+      }).join("") + "</div>" : empty("Details to be added.");
+      return '<details class="expand"><summary>🏋️ ' + esc(w.name) + ' <span class="hint">tap to expand</span></summary>' +
+        (w.description ? '<p class="muted">' + esc(w.description) + "</p>" : "") + body + "</details>";
+    }).join("");
+  }
   function renderWorkouts() {
     var list = arr((D.workouts || {}).workouts), wo = list[+$("woPick").value], who = $("woCadet").value;
     if (!wo) { $("woBody").innerHTML = empty("No named workouts yet."); return; }
@@ -341,8 +354,9 @@
         return lower ? toNum(a.result) - toNum(b.result) : toNum(b.result) - toNum(a.result);
       });
     }
-    var html = '<div class="card" style="margin-bottom:10px"><h4>' + esc(wo.name) + '</h4><div>' + esc(wo.description) +
-      '</div><div class="meta">Scored by ' + esc(wo.unit || wo.scoreType) + " · " + (lower ? "lower is better" : "higher is better") + "</div></div>";
+    var scoring = wo.unit || wo.scoreType;
+    var html = '<div class="card" style="margin-bottom:10px"><h4>' + esc(wo.name) + " results</h4>" +
+      '<div class="meta">' + (scoring ? "Scored by " + esc(scoring) + " · " + (lower ? "lower is better" : "higher is better") : "Scoring to be added") + "</div></div>";
     if (!rows.length) html += empty(who ? "No results for this cadet yet." : "No results yet.");
     else html += '<div class="table-wrap"><table><tr>' + (who ? "" : "<th>Cadet</th>") + "<th>Result</th><th>Date</th><th class=\"wrap\">Notes</th></tr>" +
       rows.map(function (r, i) {
@@ -361,7 +375,7 @@
     { keys: ["lab"], el: "labBody", fn: renderLab },
     { keys: ["rhythm"], el: "rhythmBody", fn: renderRhythm },
     { keys: ["aft", "cadets"], el: "aftBody", fn: function () { setupAftPicker(); renderAft(); } },
-    { keys: ["workouts", "cadets"], el: "woBody", fn: function () { setupWorkoutPickers(); renderWorkouts(); } }
+    { keys: ["workouts", "cadets"], el: "woBody", fn: function () { renderWorkoutLibrary(); setupWorkoutPickers(); renderWorkouts(); } }
   ];
 
   function loadAll() {

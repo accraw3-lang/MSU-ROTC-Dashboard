@@ -2,27 +2,84 @@
   "workouts": [
     {
       "name": "Eagle Fitness Assessment",
-      "description": "Format and scoring to be added.",
+      "description": "",
       "scoreType": "",
       "unit": "",
       "lowerIsBetter": false,
-      "results": []
+      "results": [],
+      "details": [
+        "Time Starts:",
+        "800m Run",
+        "30 HRPU",
+        "100m Sprint",
+        "50m Burpee Broad Jumps",
+        "50m suitcase carry w/sandbag",
+        "150m Zercher Backwards Run w/sandbag",
+        "800m Run",
+        "Note Completion time of first portion but leave clock running.",
+        "",
+        "At 25-min mark on workout time begin 5K Run."
+      ]
     },
     {
       "name": "Engine Test",
-      "description": "Format and scoring to be added.",
+      "description": "",
       "scoreType": "",
       "unit": "",
       "lowerIsBetter": false,
-      "results": []
+      "results": [],
+      "details": [
+        "3RDS For Time",
+        "400m Run",
+        "20 Wall Balls",
+        "20m Farmer's Carry",
+        "20m Burpee Broad Jumps"
+      ]
     },
     {
       "name": "Hell's Bells",
-      "description": "Format and scoring to be added.",
+      "description": "With sandbag.",
       "scoreType": "",
       "unit": "",
       "lowerIsBetter": false,
-      "results": []
+      "results": [],
+      "details": [
+        "1.5 Mile Run",
+        "30 Overhead Press",
+        "30 SB Squats",
+        "30 SB DL",
+        "30 SB Situps",
+        "",
+        "1 Mile Run",
+        "25 Overhead Press",
+        "25 SB Squats",
+        "25 SB DL",
+        "25 SB Situps",
+        "",
+        "0.5 Mile Run",
+        "20 Overhead Press",
+        "20 SB Squats",
+        "20 SB DL",
+        "20 SB Situps",
+        "",
+        "1.5 Mile Run",
+        "15 Overhead Press",
+        "15 SB Squats",
+        "15 SB DL",
+        "15 SB Situps",
+        "",
+        "1 Mile Run",
+        "10 Overhead Press",
+        "10 SB Squats",
+        "10 SB DL",
+        "10 SB Situps",
+        "",
+        "0.5 Mile Run",
+        "5 Overhead Press",
+        "5 SB Squats",
+        "5 SB DL",
+        "5 SB Situps"
+      ]
     }
   ]
 }

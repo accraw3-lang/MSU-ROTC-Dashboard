@@ -25,7 +25,7 @@ Live site: https://accraw3-lang.github.io/MSU-ROTC-Dashboard/
 | 🥁 Battle rhythm | `data/battle-rhythm.json` | `{effective, notes, days: [{day, items: [{time, event, who, location}]}]}` |
 | Cadet roster (for dropdowns) | `data/cadets.json` | list of `{id, name, msLevel, platoon}` |
 | 🏅 AFT scores | `data/aft-scores.json` | `{events: [...], note, tests: [{date, label, type, results: [{cadet, mdl:{raw,pts}, hrp:{..}, sdc:{..}, plk:{..}, 2mr:{..}}]}]}` |
-| 🏋️ Named workouts | `data/workouts.json` | `{workouts: [{name, description, scoreType, unit, lowerIsBetter, results: [{cadet, date, result, notes}]}]}` |
+| 🏋️ Named workouts | `data/workouts.json` | `{workouts: [{name, description, details: ["one line per step", "" = blank spacer, lines ending ":" show bold], scoreType, unit, lowerIsBetter, results: [{cadet, date, result, notes}]}]}` |
 
 ### Notes on behavior
 - Announcements past their `expires` date hide automatically. Pinned ones show first.

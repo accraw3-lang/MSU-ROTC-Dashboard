@@ -79,3 +79,6 @@ code{background:#E6EFFA;padding:1px 5px;border-radius:5px}
 .footer-name{font-weight:800;color:var(--primary);letter-spacing:.08em;text-transform:uppercase;font-size:.8rem;margin:0 0 6px}
 @media (min-width:700px){.seal{width:150px;height:150px}}
 .tag.stop{background:#B3261E;color:#fff}
+#woLibrary details.expand{margin-top:8px}
+.wo-lines{line-height:1.6}
+.wo-gap{height:10px}
