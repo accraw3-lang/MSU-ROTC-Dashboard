@@ -12,6 +12,12 @@
           "location": ""
         },
         {
+          "time": "0930",
+          "event": "Cadre Staff Meeting",
+          "who": "Cadre",
+          "location": ""
+        },
+        {
           "time": "1000-1050",
           "event": "MS102",
           "who": "MS I",
@@ -107,6 +113,12 @@
           "time": "0700-0800",
           "event": "PT",
           "who": "All cadets",
+          "location": ""
+        },
+        {
+          "time": "0930",
+          "event": "Cadet Staff Meeting",
+          "who": "Cadet staff",
           "location": ""
         }
       ]
