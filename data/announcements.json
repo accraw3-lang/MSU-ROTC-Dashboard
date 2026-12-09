@@ -6,21 +6,5 @@
     "priority": "high",
     "pinned": true,
     "expires": ""
-  },
-  {
-    "date": "2026-12-07",
-    "title": "Finals week PT schedule",
-    "body": "PT is optional during finals week. Make-up AFTs will be scheduled for the first week of spring semester.",
-    "priority": "normal",
-    "pinned": false,
-    "expires": "2026-12-20"
-  },
-  {
-    "date": "2026-12-03",
-    "title": "Uniform reminder",
-    "body": "OCPs for lab; APFUs for PT. Reflective belts are required for early-morning runs.",
-    "priority": "low",
-    "pinned": false,
-    "expires": ""
   }
 ]
