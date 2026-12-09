@@ -129,7 +129,7 @@
     var d = parseDate(ev.date);
     var range = ev.endDate ? " – " + fmtDate(ev.endDate) : "";
     return '<div class="card event"><div class="datebox"><div class="m">' + (d ? MONTHS[d.getMonth()] : "") + '</div><div class="d">' +
-      (d ? d.getDate() : "?") + "</div></div><div><h4>" + esc(ev.title) + " " + (ev.category ? '<span class="tag">' + esc(ev.category) + "</span>" : "") +
+      (d ? d.getDate() : "?") + "</div></div><div><h4>" + esc(ev.title) + " " + (ev.category ? '<span class="tag' + (/no\s*(pt|class)/i.test(ev.category) ? " stop" : "") + '">' + esc(ev.category) + "</span>" : "") +
       '</h4><div class="meta">' + fmtDate(ev.date, true) + range + (ev.time ? " · " + esc(ev.time) : "") + (ev.location ? " · 📍 " + esc(ev.location) : "") +
       "</div>" + (ev.details ? "<div>" + esc(ev.details) + "</div>" : "") + "</div></div>";
   }
@@ -138,8 +138,11 @@
     var list = arr(D.events).filter(function (ev) {
       var end = parseDate(ev.endDate) || parseDate(ev.date);
       return end && end >= t;
-    }).sort(function (a, b) { return String(a.date).localeCompare(String(b.date)); }).slice(0, 6);
-    $("upcomingBody").innerHTML = list.length ? list.map(eventCard).join("") : empty("No upcoming events on the calendar.");
+    }).sort(function (a, b) { return String(a.date).localeCompare(String(b.date)); });
+    var html = list.length ? list.slice(0, 6).map(eventCard).join("") : empty("No upcoming events on the calendar.");
+    if (list.length > 6) html += '<details class="expand"><summary>📋 All upcoming events (' + list.length + ') <span class="hint">tap to expand</span></summary><div class="stack">' +
+      list.slice(6).map(eventCard).join("") + "</div></details>";
+    $("upcomingBody").innerHTML = html;
   }
   function renderCalendar() {
     if (!state.calMonth) { var t0 = today(); state.calMonth = new Date(t0.getFullYear(), t0.getMonth(), 1); }

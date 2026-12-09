@@ -19,7 +19,7 @@ Live site: https://accraw3-lang.github.io/MSU-ROTC-Dashboard/
 |---|---|---|
 | Header title, colors, contacts, links, QR URL, auto-refresh | `data/settings.json` | object |
 | 📢 Announcements | `data/announcements.json` | list of `{date, title, body, priority: high/normal/low, pinned: true/false, expires: "YYYY-MM-DD" or ""}` |
-| 📅 Calendar | `data/events.json` | list of `{date, endDate?, time?, title, location?, category?, details?}` |
+| 📅 Calendar | `data/events.json` | list of `{date, endDate?, time?, title, location?, category?, details?}`. Use category `"no pt / no class"` for days off (shows a red tag). |
 | 💪 PT plans | `data/pt-plans.json` | list of weeks `{weekOf, theme, days: [{day, time, location, focus, plan: [..]}], notes}` |
 | 🎯 Lab plans | `data/lab-plans.json` | list of weeks `{weekOf, title, date, time, location, uniform, oic, objectives: [..], schedule: [{time, event}], bring: [..], notes}` |
 | 🥁 Battle rhythm | `data/battle-rhythm.json` | `{effective, notes, days: [{day, items: [{time, event, who, location}]}]}` |
@@ -29,7 +29,7 @@ Live site: https://accraw3-lang.github.io/MSU-ROTC-Dashboard/
 
 ### Notes on behavior
 - Announcements past their `expires` date hide automatically. Pinned ones show first.
-- Calendar "Coming up" shows the next 6 events; past events stay in the month view.
+- Calendar "Coming up" shows the next 6 events, with the rest in an "All upcoming events" dropdown; past events stay in the month view.
 - PT and Lab default to the current week (or the next posted week). Older weeks stay in the dropdown. Old weeks can be deleted at semester end to keep files small.
 - AFT: enter the raw result **and** the points from the official AFT scoring table. The site adds up the total; it does not look up points itself. Points under 60 show in red.
 - Workout leaderboards show each cadet's best result. Times like `42:15` or `1:21:40` sort correctly. `lowerIsBetter: true` for timed events.
