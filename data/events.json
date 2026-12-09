@@ -1,15 +1,102 @@
 [
-  { "date": "2026-12-11", "time": "1700", "title": "Commissioning Ceremony", "location": "Button Auditorium", "category": "ceremony", "details": "Uniform: AGSU for commissioning LTs and ceremony participants. Attendees: business casual." },
-  { "date": "2026-12-12", "time": "1030", "title": "MSU Commencement", "location": "", "category": "academic", "details": "" },
-  { "date": "2026-12-15", "time": "2359", "title": "Final Grades Due", "location": "", "category": "academic", "details": "Final grades due by 2359." },
-  { "date": "2027-01-11", "title": "Cadet BN Staff Planning Conference", "location": "", "category": "staff", "details": "No ROTC classes outside of the planning conference." },
-  { "date": "2027-01-13", "time": "0700", "title": "First Day of PT and ROTC Classes", "location": "", "category": "pt", "details": "PT starts at 0700. ROTC classes begin." },
-  { "date": "2027-01-18", "title": "Martin Luther King Jr. Day: NO PT OR CLASSES", "location": "", "category": "no pt / no class", "details": "Federal holiday. No PT or classes." },
-  { "date": "2027-01-25", "time": "0600", "title": "Diagnostic AFT", "location": "Eagle Center", "category": "fitness", "details": "" },
-  { "date": "2027-01-26", "time": "0600", "title": "Make-Up Diagnostic AFT", "location": "Eagle Center", "category": "fitness", "details": "" },
-  { "date": "2027-03-11", "endDate": "2027-03-14", "title": "JFTX", "location": "Fort Knox", "category": "ftx", "details": "" },
-  { "date": "2027-03-15", "endDate": "2027-03-21", "title": "MSU Spring Break: NO PT OR CLASSES", "location": "", "category": "no pt / no class", "details": "No PT or classes." },
-  { "date": "2027-04-03", "title": "Final Four 4-Miler", "location": "", "category": "fitness", "details": "" },
-  { "date": "2027-04-23", "title": "MSU Mill Ball", "location": "American Legion Post 126, Morehead, KY", "category": "social", "details": "" },
-  { "date": "2027-05-14", "time": "1500", "title": "Commissioning Ceremony", "location": "Button Auditorium", "category": "ceremony", "details": "" }
+  {
+    "date": "2026-12-11",
+    "time": "1700",
+    "title": "Commissioning Ceremony",
+    "location": "Button Auditorium",
+    "category": "ceremony",
+    "details": "Uniform: AGSU for commissioning LTs and ceremony participants. Attendees: business casual."
+  },
+  {
+    "date": "2026-12-12",
+    "time": "1030",
+    "title": "MSU Commencement",
+    "location": "",
+    "category": "academic",
+    "details": ""
+  },
+  {
+    "date": "2026-12-15",
+    "time": "2359",
+    "title": "Final Grades Due",
+    "location": "",
+    "category": "academic",
+    "details": "Final grades due by 2359."
+  },
+  {
+    "date": "2027-01-11",
+    "title": "Cadet BN Staff Planning Conference",
+    "location": "Button Hall, Conference Room",
+    "category": "staff",
+    "details": "Uniform: OCPs. No ROTC classes outside of the planning conference."
+  },
+  {
+    "date": "2027-01-13",
+    "time": "0700",
+    "title": "First Day of PT and ROTC Classes",
+    "location": "",
+    "category": "pt",
+    "details": "PT starts at 0700. ROTC classes begin."
+  },
+  {
+    "date": "2027-01-18",
+    "title": "Martin Luther King Jr. Day: NO PT OR CLASSES",
+    "location": "",
+    "category": "no pt / no class",
+    "details": "Federal holiday. No PT or classes."
+  },
+  {
+    "date": "2027-01-25",
+    "time": "0600",
+    "title": "Diagnostic AFT",
+    "location": "Eagle Center",
+    "category": "fitness",
+    "details": ""
+  },
+  {
+    "date": "2027-01-26",
+    "time": "0600",
+    "title": "Make-Up Diagnostic AFT",
+    "location": "Eagle Center",
+    "category": "fitness",
+    "details": ""
+  },
+  {
+    "date": "2027-03-11",
+    "endDate": "2027-03-14",
+    "title": "JFTX",
+    "location": "Fort Knox",
+    "category": "ftx",
+    "details": ""
+  },
+  {
+    "date": "2027-03-15",
+    "endDate": "2027-03-21",
+    "title": "MSU Spring Break: NO PT OR CLASSES",
+    "location": "",
+    "category": "no pt / no class",
+    "details": "No PT or classes."
+  },
+  {
+    "date": "2027-04-03",
+    "title": "Final Four 4-Miler",
+    "location": "",
+    "category": "fitness",
+    "details": ""
+  },
+  {
+    "date": "2027-04-23",
+    "title": "MSU Mill Ball",
+    "location": "American Legion Post 126, Morehead, KY",
+    "category": "social",
+    "details": ""
+  },
+  {
+    "date": "2027-05-14",
+    "time": "1500",
+    "title": "Commissioning Ceremony",
+    "location": "Button Auditorium",
+    "category": "ceremony",
+    "details": ""
+  }
 ]
