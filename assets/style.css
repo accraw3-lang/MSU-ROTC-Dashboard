@@ -82,3 +82,10 @@ code{background:#E6EFFA;padding:1px 5px;border-radius:5px}
 #woLibrary details.expand{margin-top:8px}
 .wo-lines{line-height:1.6}
 .wo-gap{height:10px}
+details.expand-section>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px}
+details.expand-section>summary::-webkit-details-marker{display:none}
+details.expand-section>summary h2{margin:0}
+details.expand-section>summary::after{content:"＋";margin-left:auto;color:var(--primary);font-weight:700;font-size:1.2rem}
+details.expand-section[open]>summary::after{content:"－"}
+details.expand-section[open]>summary{margin-bottom:12px}
+.card a{word-break:break-all}

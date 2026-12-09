@@ -23,6 +23,7 @@ Live site: https://accraw3-lang.github.io/MSU-ROTC-Dashboard/
 | 💪 PT plans | `data/pt-plans.json` | list of weeks `{weekOf, theme, days: [{day, time, location, focus, plan: [..]}], notes}` |
 | 🎯 Lab plans | `data/lab-plans.json` | list of weeks `{weekOf, title, date, time, location, uniform, oic, objectives: [..], schedule: [{time, event}], bring: [..], notes}` |
 | 🥁 Battle rhythm | `data/battle-rhythm.json` | `{effective, notes, days: [{day, items: [{time, event, who, location}]}]}` |
+| 🎖️ Cadet Leaders (expandable, under announcements) | `data/cadet-leaders.json` | list of `{role, name, email}` |
 | Cadet roster (for dropdowns) | `data/cadets.json` | list of `{id, name, msLevel, platoon}` |
 | 🏅 AFT scores | `data/aft-scores.json` | `{events: [...], note, tests: [{date, label, type, results: [{cadet, mdl:{raw,pts}, hrp:{..}, sdc:{..}, plk:{..}, 2mr:{..}}]}]}` |
 | 🏋️ Named workouts | `data/workouts.json` | `{workouts: [{name, description, details: ["one line per step", "" = blank spacer, lines ending ":" show bold], scoreType, unit, lowerIsBetter, results: [{cadet, date, result, notes}]}]}` |

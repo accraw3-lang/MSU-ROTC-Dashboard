@@ -13,7 +13,8 @@
     rhythm: "data/battle-rhythm.json",
     cadets: "data/cadets.json",
     aft: "data/aft-scores.json",
-    workouts: "data/workouts.json"
+    workouts: "data/workouts.json",
+    leaders: "data/cadet-leaders.json"
   };
   var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   var MONTHS_LONG = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -99,6 +100,15 @@
       return '<div class="card"><div class="meta">Link</div><h4><a href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.label) + " ↗</a></h4></div>";
     }).join("");
     $("contactsBody").innerHTML = html || empty("No contacts listed.");
+  }
+
+  // ---------- cadet leaders ----------
+  function renderLeaders() {
+    var list = arr(D.leaders);
+    $("leadersBody").innerHTML = list.length ? list.map(function (p) {
+      return '<div class="card"><div class="meta">' + esc(p.role) + "</div><h4>" + esc(p.name) + "</h4>" +
+        (p.email ? '<a href="mailto:' + esc(p.email) + '">' + esc(p.email) + "</a>" : "") + "</div>";
+    }).join("") : empty("No cadet leaders listed.");
   }
 
   // ---------- announcements ----------
@@ -370,6 +380,7 @@
   var SECTIONS = [
     { keys: ["settings"], el: "contactsBody", fn: renderSettings },
     { keys: ["announcements"], el: "announcementsBody", fn: renderAnnouncements },
+    { keys: ["leaders"], el: "leadersBody", fn: renderLeaders },
     { keys: ["events"], el: "upcomingBody", fn: function () { renderUpcoming(); renderCalendar(); } },
     { keys: ["pt"], el: "ptBody", fn: renderPT },
     { keys: ["lab"], el: "labBody", fn: renderLab },
