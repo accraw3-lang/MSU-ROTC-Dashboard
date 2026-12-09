@@ -1,20 +1,35 @@
 {
-  "programName": "MSU Army ROTC",
-  "battalionName": "Battalion name (placeholder)",
-  "tagline": "Leadership Excellence · One-Stop Battalion Dashboard",
+  "programName": "Morehead State Army ROTC",
+  "battalionName": "",
+  "tagline": "One-Stop Battalion Dashboard · Events · PT · Labs · Fitness",
   "siteUrl": "https://accraw3-lang.github.io/MSU-ROTC-Dashboard/",
   "colors": {
-    "primary": "#18453B",
-    "accent": "#C8A24A",
-    "dark": "#0F1A14"
+    "primary": "#005EB8",
+    "accent": "#FFCC00",
+    "dark": "#0B1F3A"
   },
   "contacts": [
-    { "role": "Professor of Military Science (PMS)", "name": "Placeholder", "email": "" },
-    { "role": "Cadet Battalion Commander", "name": "Placeholder", "email": "" },
-    { "role": "Cadet S3 (Operations)", "name": "Placeholder", "email": "" }
+    {
+      "role": "Professor of Military Science (PMS)",
+      "name": "Placeholder",
+      "email": ""
+    },
+    {
+      "role": "Cadet Battalion Commander",
+      "name": "Placeholder",
+      "email": ""
+    },
+    {
+      "role": "Cadet S3 (Operations)",
+      "name": "Placeholder",
+      "email": ""
+    }
   ],
   "links": [
-    { "label": "Army Fitness Test info", "url": "https://www.army.mil/aft/" }
+    {
+      "label": "Army Fitness Test info",
+      "url": "https://www.army.mil/aft/"
+    }
   ],
   "autoRefreshMinutes": 10
 }
