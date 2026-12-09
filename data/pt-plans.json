@@ -5,7 +5,7 @@
     "days": [
       {
         "day": "Monday",
-        "time": "0630",
+        "time": "0700-0800",
         "location": "Field House",
         "focus": "Strength",
         "plan": [
@@ -18,7 +18,7 @@
       },
       {
         "day": "Wednesday",
-        "time": "0630",
+        "time": "0700-0800",
         "location": "Track",
         "focus": "Endurance",
         "plan": [
@@ -29,7 +29,7 @@
       },
       {
         "day": "Friday",
-        "time": "0630",
+        "time": "0700-0800",
         "location": "Field House",
         "focus": "AFT Events",
         "plan": [
@@ -47,7 +47,7 @@
     "days": [
       {
         "day": "Wednesday",
-        "time": "0700",
+        "time": "0700-0800",
         "location": "Campus Loop",
         "focus": "Run",
         "plan": [
@@ -55,8 +55,8 @@
         ]
       },
       {
-        "day": "Thursday",
-        "time": "0700",
+        "day": "Friday",
+        "time": "0700-0800",
         "location": "Track",
         "focus": "Speed",
         "plan": [

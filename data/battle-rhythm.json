@@ -1,13 +1,123 @@
 {
-  "effective": "Spring 2027 (placeholder)",
-  "notes": "Standing weekly schedule. One-off events go on the calendar instead.",
+  "effective": "Spring 2027",
+  "notes": "Standing weekly schedule. One-off events and days off (holidays, breaks) are on the calendar.",
   "days": [
-    { "day": "Monday", "items": [ { "time": "0630", "event": "PT", "who": "All cadets", "location": "Field House" }, { "time": "1600", "event": "Staff sync", "who": "Cadet staff", "location": "ROTC office" } ] },
-    { "day": "Tuesday", "items": [ { "time": "1100", "event": "MS I/II class", "who": "MS I & II", "location": "Classroom" } ] },
-    { "day": "Wednesday", "items": [ { "time": "0630", "event": "PT", "who": "All cadets", "location": "Track" }, { "time": "1300", "event": "MS III/IV class", "who": "MS III & IV", "location": "Classroom" } ] },
-    { "day": "Thursday", "items": [ { "time": "1500", "event": "Leadership Lab", "who": "All cadets", "location": "Armory" } ] },
-    { "day": "Friday", "items": [ { "time": "0630", "event": "PT", "who": "All cadets", "location": "Field House" }, { "time": "1200", "event": "Weekly calendar & products due to S3", "who": "Cadet staff", "location": "" } ] },
-    { "day": "Saturday", "items": [] },
-    { "day": "Sunday", "items": [ { "time": "2000", "event": "Next-week OPORD published", "who": "S3", "location": "Email / this site" } ] }
+    {
+      "day": "Monday",
+      "items": [
+        {
+          "time": "0700-0800",
+          "event": "PT",
+          "who": "All cadets",
+          "location": ""
+        },
+        {
+          "time": "1000-1050",
+          "event": "MS102",
+          "who": "MS I",
+          "location": ""
+        },
+        {
+          "time": "1200-1250",
+          "event": "MS402",
+          "who": "MS IV",
+          "location": ""
+        },
+        {
+          "time": "1400-1450",
+          "event": "MS302",
+          "who": "MS III",
+          "location": ""
+        }
+      ]
+    },
+    {
+      "day": "Tuesday",
+      "items": [
+        {
+          "time": "1000-1050",
+          "event": "MS102",
+          "who": "MS I",
+          "location": ""
+        },
+        {
+          "time": "1100-1150",
+          "event": "MS202",
+          "who": "MS II",
+          "location": ""
+        }
+      ]
+    },
+    {
+      "day": "Wednesday",
+      "items": [
+        {
+          "time": "0700-0800",
+          "event": "PT",
+          "who": "All cadets",
+          "location": ""
+        },
+        {
+          "time": "1000-1050",
+          "event": "MS102",
+          "who": "MS I",
+          "location": ""
+        },
+        {
+          "time": "1200-1250",
+          "event": "MS402",
+          "who": "MS IV",
+          "location": ""
+        },
+        {
+          "time": "1400-1450",
+          "event": "MS302",
+          "who": "MS III",
+          "location": ""
+        },
+        {
+          "time": "1500-1700",
+          "event": "Leadership Lab",
+          "who": "All cadets",
+          "location": ""
+        }
+      ]
+    },
+    {
+      "day": "Thursday",
+      "items": [
+        {
+          "time": "1000-1050",
+          "event": "MS102",
+          "who": "MS I",
+          "location": ""
+        },
+        {
+          "time": "1100-1150",
+          "event": "MS202",
+          "who": "MS II",
+          "location": ""
+        }
+      ]
+    },
+    {
+      "day": "Friday",
+      "items": [
+        {
+          "time": "0700-0800",
+          "event": "PT",
+          "who": "All cadets",
+          "location": ""
+        }
+      ]
+    },
+    {
+      "day": "Saturday",
+      "items": []
+    },
+    {
+      "day": "Sunday",
+      "items": []
+    }
   ]
 }

@@ -40,7 +40,7 @@ Live site: https://accraw3-lang.github.io/MSU-ROTC-Dashboard/
 - "Add the Spring FTX to the calendar Feb 6-8 at Training Area X."
 - "Here's next week's PT plan: Mon ruck 4 miles, Wed track intervals, Fri AFT prep."
 - "Add the lab plan for the week of Jan 18: land nav class, OCPs, Armory, 1500-1700."
-- "Change Thursday lab in the battle rhythm to 1430."
+- "Change Wednesday lab in the battle rhythm to 1430."
 - "Add Cadet Foxtrot, MS II, 2nd PLT to the roster."
 - "Record the Jan 23 diagnostic AFT: Cadet Alpha MDL 310/94, HRP 50/90, ..."
 - "Log Murph results from today: Alpha 40:10, Bravo 45:00."

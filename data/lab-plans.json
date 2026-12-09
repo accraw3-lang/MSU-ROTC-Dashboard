@@ -2,7 +2,7 @@
   {
     "weekOf": "2026-12-07",
     "title": "No Lab (Finals Week Prep)",
-    "date": "2026-12-10",
+    "date": "2026-12-09",
     "time": "",
     "location": "",
     "uniform": "",
@@ -10,24 +10,44 @@
     "objectives": [],
     "schedule": [],
     "bring": [],
-    "notes": "Lab is cancelled. See you at the holiday social."
+    "notes": "Lab is cancelled this week."
   },
   {
     "weekOf": "2027-01-11",
-    "title": "Spring Kickoff: Task Organization & Troop Leading Procedures",
-    "date": "2027-01-14",
+    "title": "Spring Kickoff: Task Organization & Troop Leading Procedures (placeholder plan)",
+    "date": "2027-01-13",
     "time": "1500-1700",
     "location": "Armory",
     "uniform": "OCPs",
     "oic": "Cadet S3 (placeholder)",
-    "objectives": ["Publish spring task org", "Review the 8 troop leading procedures", "Squad-level OPORD practice"],
-    "schedule": [
-      { "time": "1500", "event": "Battalion formation" },
-      { "time": "1515", "event": "TLP class (MS III lead)" },
-      { "time": "1600", "event": "Squad OPORD practice" },
-      { "time": "1645", "event": "AAR and release" }
+    "objectives": [
+      "Publish spring task org",
+      "Review the 8 troop leading procedures",
+      "Squad-level OPORD practice"
     ],
-    "bring": ["Notebook", "Pen", "Smartbook"],
+    "schedule": [
+      {
+        "time": "1500",
+        "event": "Battalion formation"
+      },
+      {
+        "time": "1515",
+        "event": "TLP class (MS III lead)"
+      },
+      {
+        "time": "1600",
+        "event": "Squad OPORD practice"
+      },
+      {
+        "time": "1645",
+        "event": "AAR and release"
+      }
+    ],
+    "bring": [
+      "Notebook",
+      "Pen",
+      "Smartbook"
+    ],
     "notes": ""
   }
 ]
