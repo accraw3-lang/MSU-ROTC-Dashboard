@@ -42,6 +42,386 @@
     "notes": "Optional PT during finals week. Hydrate."
   },
   {
+    "weekOf": "2026-12-14",
+    "theme": "Winter Break Individual PT (week 1 of 4)",
+    "days": [
+      {
+        "day": "Monday",
+        "time": "On your own",
+        "location": "Individual",
+        "focus": "Strength A (bodyweight)",
+        "plan": [
+          "Warm-up: 5 min easy jog or brisk walk + leg swings, walking lunges, arm circles",
+          "4 rounds, 90 sec rest between rounds:",
+          "20 bodyweight squats",
+          "10 lunges each leg",
+          "HRPU: 15-25 reps (stop 2 reps short of failure)",
+          "Plank 45-60 sec",
+          "Cool-down: hips, hamstrings, chest stretch"
+        ]
+      },
+      {
+        "day": "Tuesday",
+        "time": "On your own",
+        "location": "Individual",
+        "focus": "Easy Run (Zone 2)",
+        "plan": [
+          "2-4 miles easy, Zone 2 (conversational pace: you can talk in full sentences)",
+          "If you can't talk comfortably, slow down",
+          "Cool-down: 5 min walk + stretch"
+        ]
+      },
+      {
+        "day": "Wednesday",
+        "time": "On your own",
+        "location": "Individual",
+        "focus": "Threshold Run",
+        "plan": [
+          "Total 2-4 miles",
+          "Warm-up: 10 min easy jog",
+          "3-4 sets of 4-6 min at threshold pace (comfortably hard, about 7/10: only a few words at a time)",
+          "3 min active rest (easy jog or walk) between sets",
+          "Cool-down: 5-10 min easy jog + stretch"
+        ]
+      },
+      {
+        "day": "Thursday",
+        "time": "On your own",
+        "location": "Individual",
+        "focus": "Strength B (sandbag)",
+        "plan": [
+          "Warm-up: 5 min easy jog or brisk walk + leg swings, walking lunges, arm circles",
+          "4 rounds, 90 sec rest between rounds:",
+          "10 SB squats (Zercher or front hold)",
+          "10 SB deadlifts",
+          "8 SB overhead press",
+          "10 SB lunges each leg",
+          "Plank 1:00 + side plank 30 sec each side",
+          "No sandbag? Use a loaded backpack or do Strength A"
+        ]
+      },
+      {
+        "day": "Friday",
+        "time": "On your own",
+        "location": "Individual",
+        "focus": "Easy Run (Zone 2)",
+        "plan": [
+          "2-4 miles easy, Zone 2 (conversational pace: you can talk in full sentences)",
+          "If you can't talk comfortably, slow down",
+          "Cool-down: 5 min walk + stretch"
+        ]
+      },
+      {
+        "day": "Saturday",
+        "time": "On your own",
+        "location": "Individual",
+        "focus": "Long Run",
+        "plan": [
+          "4-7 miles at easy pace (Zone 2)",
+          "Start at the low end and add about 1 mile per week",
+          "Hydrate before and after",
+          "Cool-down: 5 min walk + stretch"
+        ]
+      },
+      {
+        "day": "Sunday",
+        "time": "",
+        "location": "",
+        "focus": "Rest",
+        "plan": [
+          "Full rest or light mobility / walk",
+          "Sleep, hydrate, eat well"
+        ]
+      }
+    ],
+    "notes": "Individual plan to do on your own over winter break. Hard days (threshold and long run) are spaced apart. Any day can swap with another, but keep at least one easy day between the threshold run and the long run. Unit PT resumes Wednesday, 13 Jan at 0700."
+  },
+  {
+    "weekOf": "2026-12-21",
+    "theme": "Winter Break Individual PT (week 2 of 4)",
+    "days": [
+      {
+        "day": "Monday",
+        "time": "On your own",
+        "location": "Individual",
+        "focus": "Strength A (bodyweight)",
+        "plan": [
+          "Warm-up: 5 min easy jog or brisk walk + leg swings, walking lunges, arm circles",
+          "4 rounds, 90 sec rest between rounds:",
+          "20 bodyweight squats",
+          "10 lunges each leg",
+          "HRPU: 15-25 reps (stop 2 reps short of failure)",
+          "Plank 45-60 sec",
+          "Cool-down: hips, hamstrings, chest stretch"
+        ]
+      },
+      {
+        "day": "Tuesday",
+        "time": "On your own",
+        "location": "Individual",
+        "focus": "Easy Run (Zone 2)",
+        "plan": [
+          "2-4 miles easy, Zone 2 (conversational pace: you can talk in full sentences)",
+          "If you can't talk comfortably, slow down",
+          "Cool-down: 5 min walk + stretch"
+        ]
+      },
+      {
+        "day": "Wednesday",
+        "time": "On your own",
+        "location": "Individual",
+        "focus": "Threshold Run",
+        "plan": [
+          "Total 2-4 miles",
+          "Warm-up: 10 min easy jog",
+          "3-4 sets of 4-6 min at threshold pace (comfortably hard, about 7/10: only a few words at a time)",
+          "3 min active rest (easy jog or walk) between sets",
+          "Cool-down: 5-10 min easy jog + stretch"
+        ]
+      },
+      {
+        "day": "Thursday",
+        "time": "On your own",
+        "location": "Individual",
+        "focus": "Strength B (sandbag)",
+        "plan": [
+          "Warm-up: 5 min easy jog or brisk walk + leg swings, walking lunges, arm circles",
+          "4 rounds, 90 sec rest between rounds:",
+          "10 SB squats (Zercher or front hold)",
+          "10 SB deadlifts",
+          "8 SB overhead press",
+          "10 SB lunges each leg",
+          "Plank 1:00 + side plank 30 sec each side",
+          "No sandbag? Use a loaded backpack or do Strength A"
+        ]
+      },
+      {
+        "day": "Friday",
+        "time": "On your own",
+        "location": "Individual",
+        "focus": "Easy Run (Zone 2)",
+        "plan": [
+          "2-4 miles easy, Zone 2 (conversational pace: you can talk in full sentences)",
+          "If you can't talk comfortably, slow down",
+          "Cool-down: 5 min walk + stretch"
+        ]
+      },
+      {
+        "day": "Saturday",
+        "time": "On your own",
+        "location": "Individual",
+        "focus": "Long Run",
+        "plan": [
+          "4-7 miles at easy pace (Zone 2)",
+          "Start at the low end and add about 1 mile per week",
+          "Hydrate before and after",
+          "Cool-down: 5 min walk + stretch"
+        ]
+      },
+      {
+        "day": "Sunday",
+        "time": "",
+        "location": "",
+        "focus": "Rest",
+        "plan": [
+          "Full rest or light mobility / walk",
+          "Sleep, hydrate, eat well"
+        ]
+      }
+    ],
+    "notes": "Individual plan to do on your own over winter break. Hard days (threshold and long run) are spaced apart. Any day can swap with another, but keep at least one easy day between the threshold run and the long run. Unit PT resumes Wednesday, 13 Jan at 0700."
+  },
+  {
+    "weekOf": "2026-12-28",
+    "theme": "Winter Break Individual PT (week 3 of 4)",
+    "days": [
+      {
+        "day": "Monday",
+        "time": "On your own",
+        "location": "Individual",
+        "focus": "Strength A (bodyweight)",
+        "plan": [
+          "Warm-up: 5 min easy jog or brisk walk + leg swings, walking lunges, arm circles",
+          "4 rounds, 90 sec rest between rounds:",
+          "20 bodyweight squats",
+          "10 lunges each leg",
+          "HRPU: 15-25 reps (stop 2 reps short of failure)",
+          "Plank 45-60 sec",
+          "Cool-down: hips, hamstrings, chest stretch"
+        ]
+      },
+      {
+        "day": "Tuesday",
+        "time": "On your own",
+        "location": "Individual",
+        "focus": "Easy Run (Zone 2)",
+        "plan": [
+          "2-4 miles easy, Zone 2 (conversational pace: you can talk in full sentences)",
+          "If you can't talk comfortably, slow down",
+          "Cool-down: 5 min walk + stretch"
+        ]
+      },
+      {
+        "day": "Wednesday",
+        "time": "On your own",
+        "location": "Individual",
+        "focus": "Threshold Run",
+        "plan": [
+          "Total 2-4 miles",
+          "Warm-up: 10 min easy jog",
+          "3-4 sets of 4-6 min at threshold pace (comfortably hard, about 7/10: only a few words at a time)",
+          "3 min active rest (easy jog or walk) between sets",
+          "Cool-down: 5-10 min easy jog + stretch"
+        ]
+      },
+      {
+        "day": "Thursday",
+        "time": "On your own",
+        "location": "Individual",
+        "focus": "Strength B (sandbag)",
+        "plan": [
+          "Warm-up: 5 min easy jog or brisk walk + leg swings, walking lunges, arm circles",
+          "4 rounds, 90 sec rest between rounds:",
+          "10 SB squats (Zercher or front hold)",
+          "10 SB deadlifts",
+          "8 SB overhead press",
+          "10 SB lunges each leg",
+          "Plank 1:00 + side plank 30 sec each side",
+          "No sandbag? Use a loaded backpack or do Strength A"
+        ]
+      },
+      {
+        "day": "Friday",
+        "time": "On your own",
+        "location": "Individual",
+        "focus": "Easy Run (Zone 2)",
+        "plan": [
+          "2-4 miles easy, Zone 2 (conversational pace: you can talk in full sentences)",
+          "If you can't talk comfortably, slow down",
+          "Cool-down: 5 min walk + stretch"
+        ]
+      },
+      {
+        "day": "Saturday",
+        "time": "On your own",
+        "location": "Individual",
+        "focus": "Long Run",
+        "plan": [
+          "4-7 miles at easy pace (Zone 2)",
+          "Start at the low end and add about 1 mile per week",
+          "Hydrate before and after",
+          "Cool-down: 5 min walk + stretch"
+        ]
+      },
+      {
+        "day": "Sunday",
+        "time": "",
+        "location": "",
+        "focus": "Rest",
+        "plan": [
+          "Full rest or light mobility / walk",
+          "Sleep, hydrate, eat well"
+        ]
+      }
+    ],
+    "notes": "Individual plan to do on your own over winter break. Hard days (threshold and long run) are spaced apart. Any day can swap with another, but keep at least one easy day between the threshold run and the long run. Unit PT resumes Wednesday, 13 Jan at 0700."
+  },
+  {
+    "weekOf": "2027-01-04",
+    "theme": "Winter Break Individual PT (week 4 of 4)",
+    "days": [
+      {
+        "day": "Monday",
+        "time": "On your own",
+        "location": "Individual",
+        "focus": "Strength A (bodyweight)",
+        "plan": [
+          "Warm-up: 5 min easy jog or brisk walk + leg swings, walking lunges, arm circles",
+          "4 rounds, 90 sec rest between rounds:",
+          "20 bodyweight squats",
+          "10 lunges each leg",
+          "HRPU: 15-25 reps (stop 2 reps short of failure)",
+          "Plank 45-60 sec",
+          "Cool-down: hips, hamstrings, chest stretch"
+        ]
+      },
+      {
+        "day": "Tuesday",
+        "time": "On your own",
+        "location": "Individual",
+        "focus": "Easy Run (Zone 2)",
+        "plan": [
+          "2-4 miles easy, Zone 2 (conversational pace: you can talk in full sentences)",
+          "If you can't talk comfortably, slow down",
+          "Cool-down: 5 min walk + stretch"
+        ]
+      },
+      {
+        "day": "Wednesday",
+        "time": "On your own",
+        "location": "Individual",
+        "focus": "Threshold Run",
+        "plan": [
+          "Total 2-4 miles",
+          "Warm-up: 10 min easy jog",
+          "3-4 sets of 4-6 min at threshold pace (comfortably hard, about 7/10: only a few words at a time)",
+          "3 min active rest (easy jog or walk) between sets",
+          "Cool-down: 5-10 min easy jog + stretch"
+        ]
+      },
+      {
+        "day": "Thursday",
+        "time": "On your own",
+        "location": "Individual",
+        "focus": "Strength B (sandbag)",
+        "plan": [
+          "Warm-up: 5 min easy jog or brisk walk + leg swings, walking lunges, arm circles",
+          "4 rounds, 90 sec rest between rounds:",
+          "10 SB squats (Zercher or front hold)",
+          "10 SB deadlifts",
+          "8 SB overhead press",
+          "10 SB lunges each leg",
+          "Plank 1:00 + side plank 30 sec each side",
+          "No sandbag? Use a loaded backpack or do Strength A"
+        ]
+      },
+      {
+        "day": "Friday",
+        "time": "On your own",
+        "location": "Individual",
+        "focus": "Easy Run (Zone 2)",
+        "plan": [
+          "2-4 miles easy, Zone 2 (conversational pace: you can talk in full sentences)",
+          "If you can't talk comfortably, slow down",
+          "Cool-down: 5 min walk + stretch"
+        ]
+      },
+      {
+        "day": "Saturday",
+        "time": "On your own",
+        "location": "Individual",
+        "focus": "Long Run",
+        "plan": [
+          "4-7 miles at easy pace (Zone 2)",
+          "Start at the low end and add about 1 mile per week",
+          "Hydrate before and after",
+          "Cool-down: 5 min walk + stretch"
+        ]
+      },
+      {
+        "day": "Sunday",
+        "time": "",
+        "location": "",
+        "focus": "Rest",
+        "plan": [
+          "Full rest or light mobility / walk",
+          "Sleep, hydrate, eat well"
+        ]
+      }
+    ],
+    "notes": "Individual plan to do on your own over winter break. Hard days (threshold and long run) are spaced apart. Any day can swap with another, but keep at least one easy day between the threshold run and the long run. Unit PT resumes Wednesday, 13 Jan at 0700."
+  },
+  {
     "weekOf": "2027-01-11",
     "theme": "Spring Base Building (placeholder plan)",
     "days": [
