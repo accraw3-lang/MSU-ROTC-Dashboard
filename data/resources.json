@@ -1,0 +1,35 @@
+[
+  {
+    "group": "Core references",
+    "items": [
+      { "pub": "TC 3-21.76", "title": "Ranger Handbook (digital, no CAC needed)", "url": "https://rdl.train.army.mil/catalog-ws/view/TC3-21-76Supplement/index.html" },
+      { "pub": "FM 7-0", "title": "Training", "url": "https://armypubs.army.mil/ProductMaps/PubForm/Details.aspx?PUB_ID=1022335" },
+      { "pub": "DA PAM 600-3", "title": "Officer Talent Development (career management)", "url": "https://armypubs.army.mil/ProductMaps/PubForm/Details.aspx?PUB_ID=1025462" },
+      { "pub": "AR 670-1", "title": "Wear and Appearance of Army Uniforms and Insignia", "url": "https://armypubs.army.mil/ProductMaps/PubForm/Details.aspx?PUB_ID=1020639" },
+      { "pub": "FM 7-22", "title": "Holistic Health and Fitness (H2F)", "url": "https://armypubs.army.mil/ProductMaps/PubForm/Details.aspx?PUB_ID=1020968" },
+      { "pub": "USACC Reg 145-1", "title": "Army ROTC Incentives Policy (copy hosted by another ROTC program; check for the current version)", "url": "https://www.southeastern.edu/wp-content/uploads/omni-misc-files/admin/rotc/armyresources/assets/usacc145_1.pdf" }
+    ]
+  },
+  {
+    "group": "Leadership & officer development",
+    "items": [
+      { "pub": "ADP 6-22", "title": "Army Leadership and the Profession", "url": "https://armypubs.army.mil/epubs/DR_pubs/DR_a/ARN42975-ADP_6-22-002-WEB-8.pdf" },
+      { "pub": "FM 6-22", "title": "Developing Leaders", "url": "https://armypubs.army.mil/epubs/DR_pubs/DR_a/ARN43044-FM_6-22-002-WEB-5.pdf" },
+      { "pub": "ATP 6-22.1", "title": "Providing Feedback: Counseling, Coaching, Mentoring", "url": "https://armypubs.army.mil/epubs/DR_pubs/DR_a/ARN40232-ATP_6-22.1-000-WEB-1.pdf" },
+      { "pub": "TC 7-0.1", "title": "After Action Reviews", "url": "https://armypubs.army.mil/epubs/DR_pubs/DR_a/ARN42934-TC_7-0.1-000-WEB-1.pdf" }
+    ]
+  },
+  {
+    "group": "Fitness",
+    "items": [
+      { "pub": "AFT", "title": "Army Fitness Test (official site, standards and scoring)", "url": "https://www.army.mil/aft/" },
+      { "pub": "ATP 7-22.01", "title": "Holistic Health and Fitness Testing", "url": "https://armypubs.army.mil/epubs/DR_pubs/DR_a/ARN46104-ATP_7-22.01-000-WEB-1.pdf" }
+    ]
+  },
+  {
+    "group": "Find any publication",
+    "items": [
+      { "pub": "Army Pubs", "title": "Army Publishing Directorate (search all ARs, FMs, PAMs)", "url": "https://armypubs.army.mil/" }
+    ]
+  }
+]

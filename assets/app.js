@@ -14,7 +14,8 @@
     cadets: "data/cadets.json",
     aft: "data/aft-scores.json",
     workouts: "data/workouts.json",
-    leaders: "data/cadet-leaders.json"
+    leaders: "data/cadet-leaders.json",
+    resources: "data/resources.json"
   };
   var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   var MONTHS_LONG = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -110,6 +111,28 @@
         (p.email ? '<a href="mailto:' + esc(p.email) + '">' + esc(p.email) + "</a>" : "") + "</div>";
     }).join("") : empty("No cadet leaders listed.");
   }
+
+  // ---------- training resources ----------
+  function renderResources() {
+    var groups = arr(D.resources);
+    $("resourcesBody").innerHTML = groups.length ? groups.map(function (g) {
+      return '<h3 class="mini" style="margin-top:12px">' + esc(g.group) + '</h3><div class="res-list">' + arr(g.items).map(function (it) {
+        return '<a class="res" href="' + esc(it.url) + '" target="_blank" rel="noopener"><span class="res-pub">' + esc(it.pub) +
+          '</span><span class="res-title">' + esc(it.title) + '</span><span class="res-go">↗</span></a>';
+      }).join("") + "</div>";
+    }).join("") : empty("No resources listed.");
+  }
+  function openFromHash() {
+    var el = location.hash && document.getElementById(location.hash.slice(1));
+    if (el && el.tagName === "DETAILS") { el.open = true; el.scrollIntoView(); }
+  }
+  window.addEventListener("hashchange", openFromHash);
+  document.addEventListener("click", function (ev) {
+    var a = ev.target.closest && ev.target.closest('a[href^="#"]');
+    if (!a) return;
+    var el = document.getElementById(a.getAttribute("href").slice(1));
+    if (el && el.tagName === "DETAILS") el.open = true;
+  });
 
   // ---------- announcements ----------
   function renderAnnouncements() {
@@ -381,6 +404,7 @@
     { keys: ["settings"], el: "contactsBody", fn: renderSettings },
     { keys: ["announcements"], el: "announcementsBody", fn: renderAnnouncements },
     { keys: ["leaders"], el: "leadersBody", fn: renderLeaders },
+    { keys: ["resources"], el: "resourcesBody", fn: renderResources },
     { keys: ["events"], el: "upcomingBody", fn: function () { renderUpcoming(); renderCalendar(); } },
     { keys: ["pt"], el: "ptBody", fn: renderPT },
     { keys: ["lab"], el: "labBody", fn: renderLab },
@@ -426,6 +450,7 @@
   $("woCadet").addEventListener("change", safe(renderWorkouts));
 
   loadAll().then(function () {
+    openFromHash();
     var mins = +((D.settings || {}).autoRefreshMinutes) || 10;
     setInterval(loadAll, Math.max(1, mins) * 60 * 1000);
   });
