@@ -1,0 +1,20 @@
+{
+  "programName": "MSU Army ROTC",
+  "battalionName": "Battalion name (placeholder)",
+  "tagline": "Leadership Excellence · One-Stop Battalion Dashboard",
+  "siteUrl": "https://accraw3-lang.github.io/msu-rotc-dashboard/",
+  "colors": {
+    "primary": "#18453B",
+    "accent": "#C8A24A",
+    "dark": "#0F1A14"
+  },
+  "contacts": [
+    { "role": "Professor of Military Science (PMS)", "name": "Placeholder", "email": "" },
+    { "role": "Cadet Battalion Commander", "name": "Placeholder", "email": "" },
+    { "role": "Cadet S3 (Operations)", "name": "Placeholder", "email": "" }
+  ],
+  "links": [
+    { "label": "Army Fitness Test info", "url": "https://www.army.mil/aft/" }
+  ],
+  "autoRefreshMinutes": 10
+}

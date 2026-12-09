@@ -1,0 +1,7 @@
+[
+  { "id": "c01", "name": "Cadet Alpha", "msLevel": "MS IV", "platoon": "1st PLT" },
+  { "id": "c02", "name": "Cadet Bravo", "msLevel": "MS III", "platoon": "1st PLT" },
+  { "id": "c03", "name": "Cadet Charlie", "msLevel": "MS III", "platoon": "2nd PLT" },
+  { "id": "c04", "name": "Cadet Delta", "msLevel": "MS II", "platoon": "2nd PLT" },
+  { "id": "c05", "name": "Cadet Echo", "msLevel": "MS I", "platoon": "1st PLT" }
+]

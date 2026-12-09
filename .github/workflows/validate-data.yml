@@ -1,0 +1,18 @@
+name: Validate data files
+on:
+  push:
+    paths: ["data/**"]
+  pull_request:
+    paths: ["data/**"]
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check every data/*.json parses
+        run: |
+          fail=0
+          for f in data/*.json; do
+            node -e "JSON.parse(require('fs').readFileSync('$f','utf8'))" && echo "OK  $f" || { echo "BAD $f"; fail=1; }
+          done
+          exit $fail

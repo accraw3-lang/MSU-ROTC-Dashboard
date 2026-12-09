@@ -1,0 +1,40 @@
+{
+  "workouts": [
+    {
+      "name": "Murph (modified)",
+      "description": "1-mile run, 100 pull-ups, 200 push-ups, 300 air squats, 1-mile run. Partition as needed.",
+      "scoreType": "time",
+      "unit": "mm:ss",
+      "lowerIsBetter": true,
+      "results": [
+        { "cadet": "c01", "date": "2026-11-11", "result": "42:15", "notes": "Rx" },
+        { "cadet": "c02", "date": "2026-11-11", "result": "48:30", "notes": "" },
+        { "cadet": "c03", "date": "2026-11-11", "result": "51:02", "notes": "Scaled pull-ups" }
+      ]
+    },
+    {
+      "name": "Ruck March 6-Mile",
+      "description": "6 miles with 35 lb ruck. Time standard: 1:30:00.",
+      "scoreType": "time",
+      "unit": "h:mm:ss",
+      "lowerIsBetter": true,
+      "results": [
+        { "cadet": "c01", "date": "2026-10-25", "result": "1:21:40", "notes": "" },
+        { "cadet": "c03", "date": "2026-10-25", "result": "1:27:05", "notes": "" },
+        { "cadet": "c04", "date": "2026-10-25", "result": "1:29:50", "notes": "" }
+      ]
+    },
+    {
+      "name": "Max Pull-Ups",
+      "description": "Dead hang, strict form, one set.",
+      "scoreType": "reps",
+      "unit": "reps",
+      "lowerIsBetter": false,
+      "results": [
+        { "cadet": "c02", "date": "2026-11-20", "result": "18", "notes": "" },
+        { "cadet": "c01", "date": "2026-11-20", "result": "15", "notes": "" },
+        { "cadet": "c05", "date": "2026-11-20", "result": "9", "notes": "" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MSU Army ROTC Dashboard</title>
+  <meta name="description" content="One-stop dashboard for MSU Army ROTC: events, PT, labs, battle rhythm, announcements and fitness scores.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⭐</text></svg>">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <!-- LAYOUT ONLY. All content lives in /data/*.json. See CLAUDE.md. -->
+  <header class="hero" id="top">
+    <div class="hero-inner">
+      <div class="badge">⭐ ARMY ROTC ⭐</div>
+      <h1 id="programName">MSU Army ROTC</h1>
+      <p id="battalionName" class="sub"></p>
+      <p id="tagline" class="tagline"></p>
+      <p class="updated">🔄 <span id="lastUpdated">Loading…</span></p>
+    </div>
+  </header>
+
+  <nav class="nav" aria-label="Sections">
+    <a href="#announcements">📢 News</a>
+    <a href="#calendar">📅 Calendar</a>
+    <a href="#pt">💪 PT</a>
+    <a href="#lab">🎯 Lab</a>
+    <a href="#rhythm">🥁 Battle Rhythm</a>
+    <a href="#aft">🏅 AFT</a>
+    <a href="#workouts">🏋️ Workouts</a>
+    <a href="#contacts">📇 Contacts</a>
+  </nav>
+
+  <main>
+    <section id="announcements" class="section">
+      <h2>📢 Announcements</h2>
+      <div id="announcementsBody" class="stack"></div>
+      <a class="top" href="#top">⬆ Back to top</a>
+    </section>
+
+    <section id="calendar" class="section">
+      <h2>📅 Calendar of Events</h2>
+      <h3 class="mini">Coming up</h3>
+      <div id="upcomingBody" class="stack"></div>
+      <details class="expand">
+        <summary>🗓️ Month view <span class="hint">tap to expand</span></summary>
+        <div class="cal-controls">
+          <button type="button" id="calPrev" aria-label="Previous month">◀</button>
+          <strong id="calTitle"></strong>
+          <button type="button" id="calNext" aria-label="Next month">▶</button>
+        </div>
+        <div id="calGrid" class="cal-grid"></div>
+        <div id="calDayDetail" class="stack"></div>
+      </details>
+      <a class="top" href="#top">⬆ Back to top</a>
+    </section>
+
+    <section id="pt" class="section">
+      <h2>💪 PT Plan</h2>
+      <label class="pick">Week of
+        <select id="ptWeek"></select>
+      </label>
+      <div id="ptBody"></div>
+      <a class="top" href="#top">⬆ Back to top</a>
+    </section>
+
+    <section id="lab" class="section">
+      <h2>🎯 Lab Plan</h2>
+      <label class="pick">Week of
+        <select id="labWeek"></select>
+      </label>
+      <div id="labBody"></div>
+      <a class="top" href="#top">⬆ Back to top</a>
+    </section>
+
+    <section id="rhythm" class="section">
+      <h2>🥁 Weekly Battle Rhythm</h2>
+      <div id="rhythmBody"></div>
+      <a class="top" href="#top">⬆ Back to top</a>
+    </section>
+
+    <section id="aft" class="section">
+      <h2>🏅 AFT Scores</h2>
+      <div class="pick-row">
+        <label class="pick">View
+          <select id="aftMode">
+            <option value="test">By test</option>
+            <option value="cadet">By cadet</option>
+            <option value="event">By event (leaderboard)</option>
+          </select>
+        </label>
+        <label class="pick"><span id="aftPickLabel">Test</span>
+          <select id="aftPick"></select>
+        </label>
+      </div>
+      <div id="aftBody"></div>
+      <p id="aftNote" class="muted small"></p>
+      <a class="top" href="#top">⬆ Back to top</a>
+    </section>
+
+    <section id="workouts" class="section">
+      <h2>🏋️ Named Workouts</h2>
+      <div class="pick-row">
+        <label class="pick">Workout
+          <select id="woPick"></select>
+        </label>
+        <label class="pick">Cadet
+          <select id="woCadet"></select>
+        </label>
+      </div>
+      <div id="woBody"></div>
+      <a class="top" href="#top">⬆ Back to top</a>
+    </section>
+
+    <section id="contacts" class="section">
+      <h2>📇 Contacts &amp; Links</h2>
+      <div id="contactsBody" class="cards"></div>
+      <details class="expand">
+        <summary>📱 Share this page (QR code) <span class="hint">tap to expand</span></summary>
+        <div class="qr"><img src="assets/qr.png" alt="QR code linking to this dashboard" width="220" height="220"><p id="siteUrl" class="small"></p></div>
+      </details>
+      <a class="top" href="#top">⬆ Back to top</a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Content is updated by chatting with Claude. Edit files in <code>/data</code>, never this page. See CLAUDE.md.</p>
+  </footer>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

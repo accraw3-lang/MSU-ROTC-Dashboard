@@ -1,0 +1,404 @@
+/* MSU Army ROTC Dashboard - rendering logic.
+ * Content lives in /data/*.json. Each section loads on its own, so a mistake
+ * in one data file only affects that one section. */
+(function () {
+  "use strict";
+
+  var FILES = {
+    settings: "data/settings.json",
+    announcements: "data/announcements.json",
+    events: "data/events.json",
+    pt: "data/pt-plans.json",
+    lab: "data/lab-plans.json",
+    rhythm: "data/battle-rhythm.json",
+    cadets: "data/cadets.json",
+    aft: "data/aft-scores.json",
+    workouts: "data/workouts.json"
+  };
+  var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  var MONTHS_LONG = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  var DOW = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  var DAY_ORDER = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+
+  var D = {}; // loaded data
+  var state = { calMonth: null, calSel: null, ptWeek: null, labWeek: null };
+
+  // ---------- helpers ----------
+  function $(id) { return document.getElementById(id); }
+  function esc(v) {
+    return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function arr(v) { return Array.isArray(v) ? v : []; }
+  function parseDate(s) {
+    var m = /^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(String(s || ""));
+    return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null;
+  }
+  function ymd(d) {
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+  function today() { var n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); }
+  function fmtDate(s, withDow) {
+    var d = parseDate(s);
+    if (!d) return esc(s);
+    return (withDow ? DOW[d.getDay()] + " " : "") + d.getDate() + " " + MONTHS[d.getMonth()] + " " + d.getFullYear();
+  }
+  function mondayOf(d) { var x = new Date(d); var off = (x.getDay() + 6) % 7; x.setDate(x.getDate() - off); return x; }
+  function errBox(el, name, e) {
+    el.innerHTML = '<div class="err">⚠️ Couldn\'t load <code>' + esc(name) + "</code>. " + esc(e && e.message ? e.message : e) + "</div>";
+  }
+  function empty(msg) { return '<p class="empty">' + esc(msg) + "</p>"; }
+  // Convert "h:mm:ss", "mm:ss" or a plain number into a sortable number.
+  function toNum(v) {
+    if (v == null) return NaN;
+    var s = String(v).trim();
+    if (s.indexOf(":") >= 0) {
+      return s.split(":").reduce(function (acc, p) { return acc * 60 + (parseFloat(p) || 0); }, 0);
+    }
+    return parseFloat(s);
+  }
+  function load(key) {
+    return fetch(FILES[key] + "?t=" + Date.now(), { cache: "no-store" }).then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.text();
+    }).then(function (t) {
+      try { return JSON.parse(t); } catch (e) { throw new Error("The file has a formatting (JSON) error: " + e.message); }
+    });
+  }
+  function fillSelect(sel, options, keep) {
+    var prev = keep ? sel.value : null;
+    sel.innerHTML = options.map(function (o) {
+      return '<option value="' + esc(o.value) + '">' + esc(o.label) + "</option>";
+    }).join("");
+    if (prev && options.some(function (o) { return String(o.value) === prev; })) sel.value = prev;
+  }
+  function cadetName(id) {
+    var c = arr(D.cadets).find(function (x) { return x.id === id; });
+    return c ? c.name : id;
+  }
+
+  // ---------- settings ----------
+  function renderSettings() {
+    var s = D.settings || {};
+    if (s.programName) { $("programName").textContent = s.programName; document.title = s.programName + " Dashboard"; }
+    $("battalionName").textContent = s.battalionName || "";
+    $("tagline").textContent = s.tagline || "";
+    var c = s.colors || {};
+    var root = document.documentElement.style;
+    if (c.primary) root.setProperty("--primary", c.primary);
+    if (c.accent) root.setProperty("--accent", c.accent);
+    if (c.dark) root.setProperty("--dark", c.dark);
+    $("siteUrl").textContent = s.siteUrl || location.href.split("#")[0];
+    var html = arr(s.contacts).map(function (p) {
+      return '<div class="card"><div class="meta">' + esc(p.role) + "</div><h4>" + esc(p.name) + "</h4>" +
+        (p.email ? '<a href="mailto:' + esc(p.email) + '">' + esc(p.email) + "</a>" : "") +
+        (p.phone ? '<div><a href="tel:' + esc(p.phone) + '">' + esc(p.phone) + "</a></div>" : "") + "</div>";
+    }).join("");
+    html += arr(s.links).map(function (l) {
+      return '<div class="card"><div class="meta">Link</div><h4><a href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.label) + " ↗</a></h4></div>";
+    }).join("");
+    $("contactsBody").innerHTML = html || empty("No contacts listed.");
+  }
+
+  // ---------- announcements ----------
+  function renderAnnouncements() {
+    var t = today();
+    var list = arr(D.announcements).filter(function (a) {
+      var exp = parseDate(a.expires);
+      return !exp || exp >= t;
+    }).sort(function (a, b) {
+      if (!!b.pinned !== !!a.pinned) return b.pinned ? 1 : -1;
+      return String(b.date).localeCompare(String(a.date));
+    });
+    $("announcementsBody").innerHTML = list.length ? list.map(function (a) {
+      var pr = ["high", "normal", "low"].indexOf(a.priority) >= 0 ? a.priority : "normal";
+      return '<div class="card ' + pr + '"><h4>' + (pr === "high" ? "🚨 " : "") + esc(a.title) +
+        (a.pinned ? '<span class="pin">PINNED</span>' : "") + '</h4><div class="meta">' + fmtDate(a.date, true) +
+        "</div><p>" + esc(a.body) + "</p></div>";
+    }).join("") : empty("No announcements right now.");
+  }
+
+  // ---------- calendar ----------
+  function eventCovers(ev, d) {
+    var s = parseDate(ev.date); if (!s) return false;
+    var e = parseDate(ev.endDate) || s;
+    return d >= s && d <= e;
+  }
+  function eventCard(ev) {
+    var d = parseDate(ev.date);
+    var range = ev.endDate ? " – " + fmtDate(ev.endDate) : "";
+    return '<div class="card event"><div class="datebox"><div class="m">' + (d ? MONTHS[d.getMonth()] : "") + '</div><div class="d">' +
+      (d ? d.getDate() : "?") + "</div></div><div><h4>" + esc(ev.title) + " " + (ev.category ? '<span class="tag">' + esc(ev.category) + "</span>" : "") +
+      '</h4><div class="meta">' + fmtDate(ev.date, true) + range + (ev.time ? " · " + esc(ev.time) : "") + (ev.location ? " · 📍 " + esc(ev.location) : "") +
+      "</div>" + (ev.details ? "<div>" + esc(ev.details) + "</div>" : "") + "</div></div>";
+  }
+  function renderUpcoming() {
+    var t = today();
+    var list = arr(D.events).filter(function (ev) {
+      var end = parseDate(ev.endDate) || parseDate(ev.date);
+      return end && end >= t;
+    }).sort(function (a, b) { return String(a.date).localeCompare(String(b.date)); }).slice(0, 6);
+    $("upcomingBody").innerHTML = list.length ? list.map(eventCard).join("") : empty("No upcoming events on the calendar.");
+  }
+  function renderCalendar() {
+    if (!state.calMonth) { var t0 = today(); state.calMonth = new Date(t0.getFullYear(), t0.getMonth(), 1); }
+    var m = state.calMonth, t = today();
+    $("calTitle").textContent = MONTHS_LONG[m.getMonth()] + " " + m.getFullYear();
+    var start = new Date(m); start.setDate(1 - m.getDay());
+    var html = DOW.map(function (d) { return '<div class="dow">' + d + "</div>"; }).join("");
+    for (var i = 0; i < 42; i++) {
+      var d = new Date(start); d.setDate(start.getDate() + i);
+      var has = arr(D.events).some(function (ev) { return eventCovers(ev, d); });
+      var cls = "cell" + (d.getMonth() !== m.getMonth() ? " other" : "") + (+d === +t ? " today" : "") +
+        (has ? " has" : "") + (state.calSel === ymd(d) ? " sel" : "");
+      html += '<div class="' + cls + '" data-date="' + ymd(d) + '">' + d.getDate() + "</div>";
+    }
+    $("calGrid").innerHTML = html;
+    renderDayDetail();
+  }
+  function renderDayDetail() {
+    var el = $("calDayDetail");
+    if (!state.calSel) { el.innerHTML = '<p class="muted small">Tap a highlighted day to see its events.</p>'; return; }
+    var d = parseDate(state.calSel);
+    var list = arr(D.events).filter(function (ev) { return eventCovers(ev, d); });
+    el.innerHTML = list.length ? list.map(eventCard).join("") : empty("Nothing scheduled on " + fmtDate(state.calSel, true) + ".");
+  }
+
+  // ---------- weekly plans (PT & lab) ----------
+  function weekOptions(list) {
+    return arr(list).slice().sort(function (a, b) { return String(b.weekOf).localeCompare(String(a.weekOf)); })
+      .map(function (w) { return { value: w.weekOf, label: "Week of " + fmtDate(w.weekOf) + (w.theme ? " · " + w.theme : w.title ? " · " + w.title : "") }; });
+  }
+  function bestWeek(list) {
+    // Current week if it exists, else the next upcoming week, else the most recent.
+    var mon = ymd(mondayOf(today()));
+    var weeks = arr(list).map(function (w) { return String(w.weekOf); }).sort();
+    if (weeks.indexOf(mon) >= 0) return mon;
+    var next = weeks.find(function (w) { return w > mon; });
+    return next || weeks[weeks.length - 1];
+  }
+  function isThisWeek(weekOf) { return weekOf === ymd(mondayOf(today())); }
+
+  function renderPT() {
+    var sel = $("ptWeek");
+    if (!state.ptWeek) state.ptWeek = bestWeek(D.pt);
+    fillSelect(sel, weekOptions(D.pt));
+    if (state.ptWeek) sel.value = state.ptWeek;
+    var w = arr(D.pt).find(function (x) { return x.weekOf === sel.value; });
+    if (!w) { $("ptBody").innerHTML = empty("No PT plan posted yet."); return; }
+    var html = "<h3>" + esc(w.theme || "PT Plan") + (isThisWeek(w.weekOf) ? '<span class="today-badge">THIS WEEK</span>' : "") + "</h3>";
+    html += '<div class="cards">' + arr(w.days).map(function (d) {
+      return '<div class="card"><h4>' + esc(d.day) + (d.focus ? ' <span class="tag">' + esc(d.focus) + "</span>" : "") + '</h4><div class="meta">' +
+        [d.time, d.location ? "📍 " + d.location : ""].filter(Boolean).map(esc).join(" · ") + '</div><ul class="plan">' +
+        arr(d.plan).map(function (p) { return "<li>" + esc(p) + "</li>"; }).join("") + "</ul></div>";
+    }).join("") + "</div>";
+    if (w.notes) html += '<p class="muted">📝 ' + esc(w.notes) + "</p>";
+    $("ptBody").innerHTML = html;
+  }
+
+  function renderLab() {
+    var sel = $("labWeek");
+    if (!state.labWeek) state.labWeek = bestWeek(D.lab);
+    fillSelect(sel, weekOptions(D.lab));
+    if (state.labWeek) sel.value = state.labWeek;
+    var w = arr(D.lab).find(function (x) { return x.weekOf === sel.value; });
+    if (!w) { $("labBody").innerHTML = empty("No lab plan posted yet."); return; }
+    var facts = [
+      ["📅 Date", w.date ? fmtDate(w.date, true) : ""], ["⏰ Time", w.time], ["📍 Location", w.location],
+      ["👕 Uniform", w.uniform], ["🎖️ OIC", w.oic]
+    ].filter(function (f) { return f[1]; });
+    var html = "<h3>" + esc(w.title || "Lab") + (isThisWeek(w.weekOf) ? '<span class="today-badge">THIS WEEK</span>' : "") + "</h3>";
+    if (facts.length) html += '<div class="cards">' + facts.map(function (f) {
+      return '<div class="card"><div class="meta">' + f[0] + "</div><h4>" + esc(f[1]) + "</h4></div>";
+    }).join("") + "</div>";
+    if (arr(w.objectives).length) html += '<h3 class="mini" style="margin-top:14px">Objectives</h3><ul class="plan">' +
+      w.objectives.map(function (o) { return "<li>" + esc(o) + "</li>"; }).join("") + "</ul>";
+    if (arr(w.schedule).length) html += '<details class="expand" open><summary>🕐 Timeline <span class="hint">tap to expand</span></summary><div class="table-wrap"><table><tr><th>Time</th><th class="wrap">Event</th></tr>' +
+      w.schedule.map(function (s) { return "<tr><td>" + esc(s.time) + '</td><td class="wrap">' + esc(s.event) + "</td></tr>"; }).join("") + "</table></div></details>";
+    if (arr(w.bring).length) html += '<p><strong>🎒 Bring:</strong> ' + w.bring.map(esc).join(", ") + "</p>";
+    if (w.notes) html += '<p class="muted">📝 ' + esc(w.notes) + "</p>";
+    $("labBody").innerHTML = html;
+  }
+
+  // ---------- battle rhythm ----------
+  function renderRhythm() {
+    var r = D.rhythm || {};
+    var todayName = DAY_ORDER[(today().getDay() + 6) % 7];
+    var days = arr(r.days).slice().sort(function (a, b) { return DAY_ORDER.indexOf(a.day) - DAY_ORDER.indexOf(b.day); });
+    var html = r.effective ? '<p class="muted small">Effective: ' + esc(r.effective) + "</p>" : "";
+    html += '<div class="table-wrap"><table><tr><th>Day</th><th>Time</th><th class="wrap">Event</th><th>Who</th><th>Where</th></tr>';
+    days.forEach(function (d) {
+      var items = arr(d.items).slice().sort(function (a, b) { return String(a.time).localeCompare(String(b.time)); });
+      var label = "<strong>" + esc(d.day) + "</strong>" + (d.day === todayName ? '<span class="today-badge">TODAY</span>' : "");
+      if (!items.length) { html += "<tr><td>" + label + '</td><td colspan="4" class="muted">—</td></tr>'; return; }
+      items.forEach(function (it, i) {
+        html += "<tr><td>" + (i === 0 ? label : "") + "</td><td>" + esc(it.time) + '</td><td class="wrap">' + esc(it.event) +
+          "</td><td>" + esc(it.who) + "</td><td>" + esc(it.location) + "</td></tr>";
+      });
+    });
+    html += "</table></div>";
+    if (r.notes) html += '<p class="muted small">📝 ' + esc(r.notes) + "</p>";
+    $("rhythmBody").innerHTML = html;
+  }
+
+  // ---------- AFT ----------
+  var AFT_MIN = 60; // minimum points per event
+  function aftTotal(res, events) {
+    return events.reduce(function (s, e) { var p = res[e.key] && +res[e.key].pts; return s + (isFinite(p) ? p : 0); }, 0);
+  }
+  function ptsCell(r) {
+    if (!r) return "<td>—</td>";
+    var pts = +r.pts;
+    return "<td>" + esc(r.raw) + ' <span class="' + (isFinite(pts) && pts < AFT_MIN ? "fail" : "muted") + '">(' + esc(r.pts) + ")</span></td>";
+  }
+  function setupAftPicker() {
+    var a = D.aft || {}, mode = $("aftMode").value, opts;
+    var tests = arr(a.tests).slice().sort(function (x, y) { return String(y.date).localeCompare(String(x.date)); });
+    if (mode === "test") {
+      $("aftPickLabel").textContent = "Test";
+      opts = tests.map(function (t) { return { value: t.date + "|" + t.label, label: fmtDate(t.date) + " · " + (t.label || "AFT") }; });
+    } else if (mode === "cadet") {
+      $("aftPickLabel").textContent = "Cadet";
+      opts = arr(D.cadets).map(function (c) { return { value: c.id, label: c.name + (c.msLevel ? " (" + c.msLevel + ")" : "") }; });
+    } else {
+      $("aftPickLabel").textContent = "Event";
+      opts = [{ value: "total", label: "Total score" }].concat(arr(a.events).map(function (e) { return { value: e.key, label: e.name }; }));
+    }
+    fillSelect($("aftPick"), opts, true);
+  }
+  function renderAft() {
+    var a = D.aft || {}, events = arr(a.events), mode = $("aftMode").value, pick = $("aftPick").value;
+    $("aftNote").textContent = (a.note || "") + " Points in (parentheses); red = below " + AFT_MIN + ".";
+    var head = events.map(function (e) { return "<th>" + esc(e.name) + "</th>"; }).join("");
+    var html = "";
+    if (mode === "test") {
+      var t = arr(a.tests).find(function (x) { return x.date + "|" + x.label === pick; });
+      if (!t) { $("aftBody").innerHTML = empty("No AFT results yet."); return; }
+      var rows = arr(t.results).slice().sort(function (x, y) { return aftTotal(y, events) - aftTotal(x, events); });
+      html = '<p class="muted small">' + fmtDate(t.date, true) + (t.type ? ' · <span class="tag">' + esc(t.type) + "</span>" : "") +
+        '</p><div class="table-wrap"><table><tr><th>Cadet</th>' + head + "<th>Total</th></tr>" +
+        rows.map(function (r, i) {
+          return '<tr class="rank' + (i + 1) + '"><td>' + esc(cadetName(r.cadet)) + "</td>" + events.map(function (e) { return ptsCell(r[e.key]); }).join("") +
+            '<td class="total">' + aftTotal(r, events) + "</td></tr>";
+        }).join("") + "</table></div>";
+    } else if (mode === "cadet") {
+      var hist = arr(a.tests).map(function (t) {
+        var r = arr(t.results).find(function (x) { return x.cadet === pick; });
+        return r ? { t: t, r: r } : null;
+      }).filter(Boolean).sort(function (x, y) { return String(y.t.date).localeCompare(String(x.t.date)); });
+      if (!hist.length) { $("aftBody").innerHTML = empty("No AFT results for this cadet yet."); return; }
+      html = '<div class="table-wrap"><table><tr><th>Test</th>' + head + "<th>Total</th></tr>" +
+        hist.map(function (h) {
+          return "<tr><td>" + fmtDate(h.t.date) + '<br><span class="muted small">' + esc(h.t.label) + "</span></td>" +
+            events.map(function (e) { return ptsCell(h.r[e.key]); }).join("") + '<td class="total">' + aftTotal(h.r, events) + "</td></tr>";
+        }).join("") + "</table></div>";
+    } else {
+      // Leaderboard: each cadet's best result for the chosen event across all tests.
+      var best = {};
+      arr(a.tests).forEach(function (t) {
+        arr(t.results).forEach(function (r) {
+          var score = pick === "total" ? aftTotal(r, events) : (r[pick] ? +r[pick].pts : NaN);
+          if (!isFinite(score)) return;
+          if (!best[r.cadet] || score > best[r.cadet].score) best[r.cadet] = { score: score, raw: pick === "total" ? "" : r[pick].raw, date: t.date };
+        });
+      });
+      var lb = Object.keys(best).map(function (k) { return { id: k, b: best[k] }; }).sort(function (x, y) { return y.b.score - x.b.score; });
+      if (!lb.length) { $("aftBody").innerHTML = empty("No results yet."); return; }
+      html = '<div class="table-wrap"><table><tr><th>Cadet</th>' + (pick === "total" ? "" : "<th>Result</th>") + "<th>Points</th><th>Date</th></tr>" +
+        lb.map(function (x, i) {
+          return '<tr class="rank' + (i + 1) + '"><td>' + esc(cadetName(x.id)) + "</td>" + (pick === "total" ? "" : "<td>" + esc(x.b.raw) + "</td>") +
+            '<td class="total">' + x.b.score + "</td><td>" + fmtDate(x.b.date) + "</td></tr>";
+        }).join("") + "</table></div>";
+    }
+    $("aftBody").innerHTML = html;
+  }
+
+  // ---------- named workouts ----------
+  function setupWorkoutPickers() {
+    var w = arr((D.workouts || {}).workouts);
+    fillSelect($("woPick"), w.map(function (x, i) { return { value: String(i), label: x.name }; }), true);
+    fillSelect($("woCadet"), [{ value: "", label: "All cadets (leaderboard)" }].concat(arr(D.cadets).map(function (c) { return { value: c.id, label: c.name }; })), true);
+  }
+  function renderWorkouts() {
+    var list = arr((D.workouts || {}).workouts), wo = list[+$("woPick").value], who = $("woCadet").value;
+    if (!wo) { $("woBody").innerHTML = empty("No named workouts yet."); return; }
+    var lower = !!wo.lowerIsBetter;
+    var rows = arr(wo.results).filter(function (r) { return !who || r.cadet === who; });
+    if (who) rows.sort(function (a, b) { return String(b.date).localeCompare(String(a.date)); });
+    else {
+      // best result per cadet
+      var best = {};
+      rows.forEach(function (r) {
+        var v = toNum(r.result), cur = best[r.cadet];
+        if (!isFinite(v)) return;
+        if (!cur || (lower ? v < toNum(cur.result) : v > toNum(cur.result))) best[r.cadet] = r;
+      });
+      rows = Object.keys(best).map(function (k) { return best[k]; }).sort(function (a, b) {
+        return lower ? toNum(a.result) - toNum(b.result) : toNum(b.result) - toNum(a.result);
+      });
+    }
+    var html = '<div class="card" style="margin-bottom:10px"><h4>' + esc(wo.name) + '</h4><div>' + esc(wo.description) +
+      '</div><div class="meta">Scored by ' + esc(wo.unit || wo.scoreType) + " · " + (lower ? "lower is better" : "higher is better") + "</div></div>";
+    if (!rows.length) html += empty(who ? "No results for this cadet yet." : "No results yet.");
+    else html += '<div class="table-wrap"><table><tr>' + (who ? "" : "<th>Cadet</th>") + "<th>Result</th><th>Date</th><th class=\"wrap\">Notes</th></tr>" +
+      rows.map(function (r, i) {
+        return '<tr class="' + (who ? "" : "rank" + (i + 1)) + '">' + (who ? "" : "<td>" + esc(cadetName(r.cadet)) + "</td>") +
+          '<td class="total">' + esc(r.result) + "</td><td>" + fmtDate(r.date) + '</td><td class="wrap">' + esc(r.notes) + "</td></tr>";
+      }).join("") + "</table></div>";
+    $("woBody").innerHTML = html;
+  }
+
+  // ---------- loading ----------
+  var SECTIONS = [
+    { keys: ["settings"], el: "contactsBody", fn: renderSettings },
+    { keys: ["announcements"], el: "announcementsBody", fn: renderAnnouncements },
+    { keys: ["events"], el: "upcomingBody", fn: function () { renderUpcoming(); renderCalendar(); } },
+    { keys: ["pt"], el: "ptBody", fn: renderPT },
+    { keys: ["lab"], el: "labBody", fn: renderLab },
+    { keys: ["rhythm"], el: "rhythmBody", fn: renderRhythm },
+    { keys: ["aft", "cadets"], el: "aftBody", fn: function () { setupAftPicker(); renderAft(); } },
+    { keys: ["workouts", "cadets"], el: "woBody", fn: function () { setupWorkoutPickers(); renderWorkouts(); } }
+  ];
+
+  function loadAll() {
+    var keys = Object.keys(FILES);
+    return Promise.all(keys.map(function (k) {
+      return load(k).then(function (v) { D[k] = v; return null; }, function (e) { D[k] = undefined; return { key: k, e: e }; });
+    })).then(function (errs) {
+      var failed = {};
+      errs.filter(Boolean).forEach(function (x) { failed[x.key] = x.e; });
+      SECTIONS.forEach(function (s) {
+        var bad = s.keys.find(function (k) { return failed[k]; });
+        try {
+          if (bad) throw failed[bad];
+          s.fn();
+        } catch (e) {
+          errBox($(s.el), bad ? FILES[bad] : s.keys.map(function (k) { return FILES[k]; }).join(", "), e);
+          if (window.console) console.error(e);
+        }
+      });
+      var n = new Date();
+      $("lastUpdated").textContent = "Updated " + n.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) + " · auto-refreshes";
+    });
+  }
+
+  function safe(fn) { return function (ev) { try { fn(ev); } catch (e) { console.error(e); } }; }
+  $("calPrev").addEventListener("click", safe(function () { state.calMonth.setMonth(state.calMonth.getMonth() - 1); renderCalendar(); }));
+  $("calNext").addEventListener("click", safe(function () { state.calMonth.setMonth(state.calMonth.getMonth() + 1); renderCalendar(); }));
+  $("calGrid").addEventListener("click", safe(function (ev) {
+    var c = ev.target.closest(".cell"); if (!c) return;
+    state.calSel = c.getAttribute("data-date"); renderCalendar();
+  }));
+  $("ptWeek").addEventListener("change", safe(function () { state.ptWeek = $("ptWeek").value; renderPT(); }));
+  $("labWeek").addEventListener("change", safe(function () { state.labWeek = $("labWeek").value; renderLab(); }));
+  $("aftMode").addEventListener("change", safe(function () { setupAftPicker(); renderAft(); }));
+  $("aftPick").addEventListener("change", safe(renderAft));
+  $("woPick").addEventListener("change", safe(renderWorkouts));
+  $("woCadet").addEventListener("change", safe(renderWorkouts));
+
+  loadAll().then(function () {
+    var mins = +((D.settings || {}).autoRefreshMinutes) || 10;
+    setInterval(loadAll, Math.max(1, mins) * 60 * 1000);
+  });
+})();

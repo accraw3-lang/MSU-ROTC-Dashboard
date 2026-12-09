@@ -1,0 +1,9 @@
+[
+  { "date": "2026-12-10", "time": "1800", "title": "Battalion Holiday Social", "location": "TBD", "category": "social", "details": "Dress: casual. Bring a dish." },
+  { "date": "2026-12-12", "time": "0700", "title": "Make-up AFT", "location": "Track", "category": "fitness", "details": "For cadets who missed the record AFT." },
+  { "date": "2026-12-15", "endDate": "2026-12-19", "title": "Finals Week (optional PT)", "location": "", "category": "academic", "details": "" },
+  { "date": "2027-01-12", "time": "0600", "title": "Spring Semester PT Resumes", "location": "Field House", "category": "pt", "details": "" },
+  { "date": "2027-01-14", "time": "1500", "title": "Spring Kickoff Lab", "location": "Armory", "category": "lab", "details": "Battalion formation and task-org brief." },
+  { "date": "2027-01-23", "time": "0700", "title": "Diagnostic AFT", "location": "Track", "category": "fitness", "details": "" },
+  { "date": "2027-02-06", "endDate": "2027-02-08", "title": "Spring FTX", "location": "Training Area TBD", "category": "ftx", "details": "Packing list to follow." }
+]

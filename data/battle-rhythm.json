@@ -1,0 +1,13 @@
+{
+  "effective": "Spring 2027 (placeholder)",
+  "notes": "Standing weekly schedule. One-off events go on the calendar instead.",
+  "days": [
+    { "day": "Monday", "items": [ { "time": "0630", "event": "PT", "who": "All cadets", "location": "Field House" }, { "time": "1600", "event": "Staff sync", "who": "Cadet staff", "location": "ROTC office" } ] },
+    { "day": "Tuesday", "items": [ { "time": "1100", "event": "MS I/II class", "who": "MS I & II", "location": "Classroom" } ] },
+    { "day": "Wednesday", "items": [ { "time": "0630", "event": "PT", "who": "All cadets", "location": "Track" }, { "time": "1300", "event": "MS III/IV class", "who": "MS III & IV", "location": "Classroom" } ] },
+    { "day": "Thursday", "items": [ { "time": "1500", "event": "Leadership Lab", "who": "All cadets", "location": "Armory" } ] },
+    { "day": "Friday", "items": [ { "time": "0630", "event": "PT", "who": "All cadets", "location": "Field House" }, { "time": "1200", "event": "Weekly calendar & products due to S3", "who": "Cadet staff", "location": "" } ] },
+    { "day": "Saturday", "items": [] },
+    { "day": "Sunday", "items": [ { "time": "2000", "event": "Next-week OPORD published", "who": "S3", "location": "Email / this site" } ] }
+  ]
+}
