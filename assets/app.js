@@ -470,7 +470,7 @@
       var days = arr(st.days).map(function (d) { return d.charAt(0).toUpperCase() + d.slice(1); }).join("/");
       $("checkinStatus").textContent = !st.configured ? "Check-in isn't set up yet." :
         !st.on ? "Check-in is switched off today." :
-        st.inWindow ? "Check-in is OPEN now (" + st.window + "). Be within " + st.radius + " m of the PT site." :
+        st.inWindow ? "Check-in is OPEN now (" + st.window + "). Be within " + st.radius + " m of " + (arr(st.sites).length ? arr(st.sites).join(" / ") : "the PT site") + "." :
         "Check-in opens " + days + " " + st.window + ".";
       $("checkinCodeWrap").style.display = st.codeRequired === false ? "none" : "";
       $("checkinHint").innerHTML = st.inWindow ? '<span class="ck-open">Open now</span>' : "tap to expand";

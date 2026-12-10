@@ -8,21 +8,24 @@
  * and that the phone hasn't already checked in someone else today.
  * Every attempt is logged on the "Check-ins" tab, accepted or not.
  *
- * Settings live on the "Settings" tab, so they can be changed from the
- * Google Sheets phone app without touching code. See checkin/SETUP.md.
+ * Settings live on the "Settings" tab and PT locations on the "PT Sites" tab,
+ * so they can be changed from the Google Sheets phone app without touching
+ * code. A check-in counts if the phone is inside ANY listed site's radius.
+ * See checkin/SETUP.md.
  */
 
 var SETTINGS_SHEET = "Settings";
 var LOG_SHEET = "Check-ins";
 var SUMMARY_SHEET = "Summary";
-var LOG_HEADERS = ["Timestamp", "Date", "Cadet ID", "Cadet", "Status", "Reason",
+var SITES_SHEET = "PT Sites";
+var SITE_HEADERS = ["Site", "Latitude", "Longitude", "Radius (m)"];
+var DEFAULT_SITES = ["Phil Simms Stadium", "Eagle Center", "Button Auditorium"];
+var LOG_HEADERS = ["Timestamp", "Date", "Cadet ID", "Cadet", "Status", "Reason", "Site",
   "Distance (m)", "GPS accuracy (m)", "Latitude", "Longitude", "Device"];
 
 // [setting, default value, help text]
 var SETTING_DEFAULTS = [
-  ["PT latitude", "", "Center of the PT site. In Google Maps, press and hold the spot, then copy the first number."],
-  ["PT longitude", "", "The second number from Google Maps (negative in Kentucky)."],
-  ["Radius (meters)", "150", "How close a cadet must be to the center. 150 m is about 1.5 football fields."],
+  ["Radius (meters)", "200", "Default distance from a PT site's center, used when a site on the PT Sites tab has no radius of its own. 200 m is about 2 football fields."],
   ["PT days", "Mon,Wed,Fri", "Days check-in is allowed, comma separated (Mon,Tue,Wed,Thu,Fri,Sat,Sun)."],
   ["Window opens", "0645", "24-hour time check-in opens."],
   ["Window closes", "0815", "24-hour time check-in closes."],
@@ -50,6 +53,16 @@ function setup() {
   st.getRange("A1:C1").setFontWeight("bold");
   st.setColumnWidth(1, 190); st.setColumnWidth(2, 190); st.setColumnWidth(3, 520);
 
+  var sites = ss.getSheetByName(SITES_SHEET) || ss.insertSheet(SITES_SHEET, 1);
+  if (sites.getLastRow() === 0) {
+    sites.getRange("A:D").setNumberFormat("@");
+    sites.appendRow(SITE_HEADERS);
+    DEFAULT_SITES.forEach(function (n) { sites.appendRow([n, "", "", "200"]); });
+    sites.getRange(1, 1, 1, SITE_HEADERS.length).setFontWeight("bold");
+    sites.setFrozenRows(1);
+    sites.setColumnWidth(1, 200);
+  }
+
   var log = ss.getSheetByName(LOG_SHEET) || ss.insertSheet(LOG_SHEET);
   if (log.getLastRow() === 0) {
     log.appendRow(LOG_HEADERS);
@@ -61,7 +74,7 @@ function setup() {
   if (sum.getLastRow() === 0) {
     sum.getRange("A1").setValue("PT days present per cadet (updates by itself)").setFontWeight("bold");
     sum.getRange("A3").setFormula(
-      "=IFERROR(QUERY('" + LOG_SHEET + "'!A:K,\"select D, count(B), max(B) where E = 'Present' group by D " +
+      "=IFERROR(QUERY('" + LOG_SHEET + "'!A:L,\"select D, count(B), max(B) where E = 'Present' group by D " +
       "order by count(B) desc label D 'Cadet', count(B) 'Days present', max(B) 'Last check-in'\",1),\"No check-ins yet\")");
   }
   var def = ss.getSheetByName("Sheet1");
@@ -99,10 +112,10 @@ function getSettings_() {
   var raw = readSettings_(sheet);
   function num(k, d) { var n = parseFloat(raw[k]); return isNaN(n) ? d : n; }
   function hhmm(k, d) { var v = String(raw[k] || d).replace(/\D/g, ""); return ("0000" + v).slice(-4); }
+  var radius = num("Radius (meters)", 200);
   return {
-    lat: parseFloat(raw["PT latitude"]),
-    lng: parseFloat(raw["PT longitude"]),
-    radius: num("Radius (meters)", 150),
+    sites: readSites_(radius),
+    radius: radius,
     days: String(raw["PT days"] || "Mon,Wed,Fri").split(/[,\s]+/).map(function (d) { return d.slice(0, 3).toLowerCase(); }).filter(String),
     opens: hhmm("Window opens", "0645"),
     closes: hhmm("Window closes", "0815"),
@@ -112,6 +125,31 @@ function getSettings_() {
     tz: raw["Time zone"] || "America/New_York",
     key: raw["Cadre key"] || ""
   };
+}
+
+// PT Sites tab: one row per location. Rows without both numbers are skipped.
+// Also accepts "38.18, -83.43" pasted whole into the Latitude cell.
+function readSites_(defRadius) {
+  var sh = SpreadsheetApp.getActive().getSheetByName(SITES_SHEET);
+  if (!sh || sh.getLastRow() < 2) return [];
+  return sh.getRange(2, 1, sh.getLastRow() - 1, SITE_HEADERS.length).getDisplayValues().map(function (r) {
+    var lat = parseFloat(r[1]), lng = parseFloat(r[2]);
+    var pair = String(r[1]).split(",");
+    if (pair.length === 2 && !String(r[2]).trim()) { lat = parseFloat(pair[0]); lng = parseFloat(pair[1]); }
+    var rad = parseFloat(r[3]);
+    return { name: String(r[0]).trim() || "PT site", lat: lat, lng: lng, radius: isNaN(rad) ? defRadius : rad };
+  }).filter(function (x) { return isFinite(x.lat) && isFinite(x.lng) && Math.abs(x.lat) <= 90 && Math.abs(x.lng) <= 180; });
+}
+
+// The site the phone is inside of, or else the nearest one.
+function nearestSite_(sites, lat, lng) {
+  var best = null;
+  sites.forEach(function (st) {
+    var d = distanceMeters_(st.lat, st.lng, lat, lng);
+    var inside = d <= st.radius;
+    if (!best || (inside && !best.inside) || (inside === best.inside && d < best.dist)) best = { site: st, dist: Math.round(d), inside: inside };
+  });
+  return best;
 }
 
 // ---------- pure helpers (also unit-tested in checkin/test.js) ----------
@@ -173,23 +211,25 @@ function checkIn_(b) {
   var device = String(b.device || "").slice(0, 64);
   var lat = Number(b.lat), lng = Number(b.lng), acc = Number(b.acc);
   var hasFix = isFinite(lat) && isFinite(lng) && Math.abs(lat) <= 90 && Math.abs(lng) <= 180;
-  var dist = hasFix && isFinite(s.lat) && isFinite(s.lng) ? Math.round(distanceMeters_(s.lat, s.lng, lat, lng)) : "";
+  var near = hasFix ? nearestSite_(s.sites, lat, lng) : null;
+  var dist = near ? near.dist : "";
+  var siteName = near ? near.site.name : "";
   var w = windowState_(s, n);
 
   function reject(msg) {
-    log_([n.stamp, n.date, cadetId, name, "Rejected", msg, dist, isFinite(acc) ? Math.round(acc) : "", hasFix ? lat : "", hasFix ? lng : "", device]);
+    log_([n.stamp, n.date, cadetId, name, "Rejected", msg, siteName, dist, isFinite(acc) ? Math.round(acc) : "", hasFix ? lat : "", hasFix ? lng : "", device]);
     return { ok: false, status: "rejected", message: msg };
   }
 
   if (!cadetId || !name) return { ok: false, status: "rejected", message: "Pick your name first." };
   if (!device) return { ok: false, status: "rejected", message: "Missing device id. Reload the page and try again." };
-  if (!isFinite(s.lat) || !isFinite(s.lng)) return { ok: false, status: "rejected", message: "Check-in isn't set up yet (no PT location). Tell the cadre." };
+  if (!s.sites.length) return { ok: false, status: "rejected", message: "Check-in isn't set up yet (no PT location). Tell the cadre." };
   if (!s.on) return reject("Check-in is switched off today.");
   if (!w.isPtDay) return reject("No PT check-in today.");
   if (!w.inWindow) return reject("Check-in is only open " + fmtTime_(s.opens) + "-" + fmtTime_(s.closes) + ".");
   if (!hasFix) return reject("Your location didn't come through. Turn on Location for your browser and try again.");
   if (!isFinite(acc) || acc > s.maxAcc) return reject("Your GPS signal is too weak (" + (isFinite(acc) ? Math.round(acc) + " m" : "unknown") + "). Step outside, wait 10 seconds, and try again.");
-  if (dist > s.radius) return reject("You're " + dist + " m from the PT site. You must be within " + s.radius + " m.");
+  if (!near.inside) return reject("You're " + dist + " m from " + siteName + ", the closest PT site. You must be within " + near.site.radius + " m.");
   var want = todaysCode_(s, n.date);
   if (want && String(b.code || "").trim().toLowerCase() !== want.toLowerCase()) return reject("Wrong daily code. Get it from the PSG at formation.");
 
@@ -201,8 +241,8 @@ function checkIn_(b) {
     if (mine) return { ok: true, status: "duplicate", message: name + " is already checked in today at " + mine.time + "." };
     var other = today.filter(function (r) { return r.device === device; })[0];
     if (other) return reject("This phone already checked in " + other.name + " today. Each cadet checks in on their own phone.");
-    log_([n.stamp, n.date, cadetId, name, "Present", "", dist, Math.round(acc), lat, lng, device]);
-    return { ok: true, status: "present", message: name + " checked in at " + n.stamp.slice(11, 16) + ". ✅", distance: dist };
+    log_([n.stamp, n.date, cadetId, name, "Present", "", siteName, dist, Math.round(acc), lat, lng, device]);
+    return { ok: true, status: "present", message: name + " checked in at " + n.stamp.slice(11, 16) + " (" + siteName + "). ✅", distance: dist, site: siteName };
   } finally {
     lock.releaseLock();
   }
@@ -219,7 +259,7 @@ function todaysPresent_(date) {
   if (!sh || sh.getLastRow() < 2) return [];
   return sh.getRange(2, 1, sh.getLastRow() - 1, LOG_HEADERS.length).getDisplayValues()
     .filter(function (r) { return r[1] === date && r[4] === "Present"; })
-    .map(function (r) { return { time: String(r[0]).slice(11, 16), cadet: r[2], name: r[3], device: r[10] }; });
+    .map(function (r) { return { time: String(r[0]).slice(11, 16), cadet: r[2], name: r[3], site: r[6], device: r[11] }; });
 }
 
 // ---------- GET: status for the dashboard, or the cadre page ----------
@@ -231,14 +271,15 @@ function doGet(e) {
   var w = windowState_(s, n);
   return json_({
     ok: true,
-    configured: isFinite(s.lat) && isFinite(s.lng),
+    configured: s.sites.length > 0,
     on: s.on,
     isPtDay: w.isPtDay,
     inWindow: w.inWindow && s.on,
     window: fmtTime_(s.opens) + "-" + fmtTime_(s.closes),
     days: s.days,
     codeRequired: !!todaysCode_(s, n.date),
-    radius: s.radius
+    radius: s.sites.length ? Math.max.apply(null, s.sites.map(function (x) { return x.radius; })) : s.radius,
+    sites: s.sites.map(function (x) { return x.name; })
   });
 }
 
@@ -266,7 +307,7 @@ function cadrePage_(s, key) {
     (s.on ? esc_(fmtTime_(s.opens) + "-" + fmtTime_(s.closes)) + (w.inWindow ? ")" : "") : "") + "</div></div>" +
     "<h3 style='color:#005EB8'>Checked in today: " + rows.length + "</h3>" +
     (rows.length ? "<table style='width:100%;border-collapse:collapse;font-size:15px'>" + rows.map(function (r) {
-      return "<tr><td style='padding:6px;border-bottom:1px solid #D9E0EA'>" + esc_(r.time) + "</td><td style='padding:6px;border-bottom:1px solid #D9E0EA'>" + esc_(r.name) + "</td></tr>";
+      return "<tr><td style='padding:6px;border-bottom:1px solid #D9E0EA'>" + esc_(r.time) + "</td><td style='padding:6px;border-bottom:1px solid #D9E0EA'>" + esc_(r.name) + "</td><td style='padding:6px;border-bottom:1px solid #D9E0EA;color:#56627A;font-size:13px'>" + esc_(r.site) + "</td></tr>";
     }).join("") + "</table>" : "<p style='color:#56627A'>Nobody yet.</p>") +
     "<p style='color:#56627A;font-size:13px'>Rejected attempts and full details are on the Check-ins tab of the Sheet. Reload this page to update.</p></div>";
   return HtmlService.createHtmlOutput(html).setTitle("PT Check-In (cadre)")
