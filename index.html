@@ -25,6 +25,7 @@
 
   <nav class="nav" aria-label="Sections">
     <a href="#resources" class="nav-first">📚 TNG Resources</a>
+    <a href="#checkin">📍 PT Check-In</a>
     <a href="#announcements">📢 News</a>
     <a href="#calendar">📅 Calendar</a>
     <a href="#pt">💪 PT</a>
@@ -37,6 +38,22 @@
   </nav>
 
   <main>
+    <details id="checkin" class="section expand-section">
+      <summary><h2>📍 PT Check-In</h2><span class="hint" id="checkinHint">tap to expand</span></summary>
+      <div id="checkinBody">
+        <p id="checkinStatus" class="muted small"></p>
+        <label class="pick">Your name
+          <select id="checkinCadet"></select>
+        </label>
+        <label class="pick" id="checkinCodeWrap">Daily code (from the PSG at formation)
+          <input id="checkinCode" type="text" inputmode="numeric" autocomplete="off" maxlength="20" placeholder="e.g. 4821">
+        </label>
+        <button type="button" id="checkinBtn" class="btn-big">📍 Check in for PT</button>
+        <div id="checkinResult" aria-live="polite"></div>
+        <p class="muted small">Your phone shares its location once, only when you tap the button. Attendance goes to the cadre's private sheet, not this page.</p>
+      </div>
+    </details>
+
     <section id="announcements" class="section">
       <h2>📢 Announcements</h2>
       <div id="announcementsBody" class="stack"></div>

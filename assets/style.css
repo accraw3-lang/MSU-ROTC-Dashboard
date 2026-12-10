@@ -101,3 +101,11 @@ details.expand-section[open]>summary{margin-bottom:12px}
 .lead-summary h4{font-size:1.4rem;color:var(--primary);margin:2px 0 0}
 .tag.win{background:#1E7B34;color:#fff}
 .tag.off{background:#E3E6EA;color:#56627A}
+input[type=text]{margin-top:4px;font-size:1.1rem;padding:10px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--text);width:100%;letter-spacing:.1em}
+.btn-big{display:block;width:100%;font-size:1.1rem;font-weight:800;padding:14px;border:0;border-radius:12px;background:var(--primary);color:#fff;cursor:pointer;box-shadow:0 2px 0 var(--dark)}
+.btn-big:disabled{opacity:.6;cursor:wait}
+.ck-msg{margin-top:12px;padding:12px 14px;border-radius:12px;font-weight:700}
+.ck-msg.ok{background:#E3F4E6;color:#1B5E20;border:1px solid #A5D6A7}
+.ck-msg.bad{background:#fdecea;color:var(--danger);border:1px solid #F5B7B1}
+.ck-msg.info{background:#E6EFFA;color:var(--primary)}
+.ck-open{background:#1B8A3A;color:#fff;font-size:.7rem;font-weight:700;padding:2px 8px;border-radius:999px;margin-left:6px;text-transform:uppercase;letter-spacing:.05em}

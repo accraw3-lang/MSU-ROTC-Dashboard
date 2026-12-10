@@ -27,6 +27,7 @@ Live site: https://accraw3-lang.github.io/MSU-ROTC-Dashboard/
 | 📚 TNG Resources (expandable; first link in top nav) | `data/resources.json` | list of groups `{group, items: [{pub, title, url}]}` |
 | 🎖️ Cadet Leaders (expandable, under announcements) | `data/cadet-leaders.json` | list of `{role, name, email}` |
 | 📈 Recruiting lead tracker | `data/leads.json` | `{statuses: [..], leads: [{name, source, owner, status, nextStep, nextDate?}]}`. **name = first name or initials only. Never add phone numbers, emails, addresses, or high school + full name.** |
+| 📍 PT Check-In (expandable, top of page) | `data/settings.json` → `checkin.url` | The Google Apps Script web app URL (ends `/exec`). Empty = tab says "not switched on yet". Logic and attendance live in the PMS's private Google Sheet; code is `checkin/Code.gs`, setup is `checkin/SETUP.md`. Window, radius, PT location and daily code are set on the Sheet's Settings tab, **not** in this repo. Never put attendance on the site. |
 | Cadet roster (for dropdowns) | `data/cadets.json` | list of `{id, name, msLevel, platoon}` |
 | 🏅 AFT scores | `data/aft-scores.json` | `{events: [...], note, tests: [{date, label, type, results: [{cadet, mdl:{raw,pts}, hrp:{..}, sdc:{..}, plk:{..}, 2mr:{..}}]}]}` |
 | 🏋️ Named workouts | `data/workouts.json` | `{workouts: [{name, description, details: ["one line per step", "" = blank spacer, lines ending ":" show bold], scoreType, unit, lowerIsBetter, results: [{cadet, date, result, notes}]}]}` |

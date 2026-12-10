@@ -46,5 +46,8 @@
       "url": "https://www.army.mil/aft/"
     }
   ],
-  "autoRefreshMinutes": 10
+  "autoRefreshMinutes": 10,
+  "checkin": {
+    "url": ""
+  }
 }

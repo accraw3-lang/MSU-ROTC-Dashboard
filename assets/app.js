@@ -435,9 +435,82 @@
     }).join("") + "</div>";
   }
 
+  // ---------- PT check-in ----------
+  // The page only collects the location. The Google Apps Script set in
+  // settings.json "checkin.url" decides whether the check-in counts and keeps
+  // the attendance in a private Google Sheet. See checkin/SETUP.md.
+  var ck = { status: null, busy: false };
+  function ckUrl() { var c = (D.settings || {}).checkin || {}; return String(c.url || "").trim(); }
+  function ckStore(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } return null; }
+  function ckDevice() {
+    var id = ckStore("ckDevice");
+    if (!id) {
+      id = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(36).slice(2);
+      ckStore("ckDevice", id);
+    }
+    return id;
+  }
+  function ckMsg(kind, text) { $("checkinResult").innerHTML = '<div class="ck-msg ' + kind + '">' + esc(text) + "</div>"; }
+  function renderCheckin() {
+    var url = ckUrl();
+    var list = arr(D.cadets).slice().sort(function (a, b) { return String(a.name).localeCompare(String(b.name)); });
+    fillSelect($("checkinCadet"), [{ value: "", label: "Select your name…" }].concat(list.map(function (c) {
+      return { value: c.id, label: c.name + (c.msLevel ? " (" + c.msLevel + ")" : "") };
+    })), true);
+    var saved = ckStore("ckCadet");
+    if (!$("checkinCadet").value && saved && list.some(function (c) { return c.id === saved; })) $("checkinCadet").value = saved;
+    if (!url) {
+      $("checkinStatus").textContent = "Check-in isn't switched on yet.";
+      $("checkinBtn").disabled = true;
+      return;
+    }
+    $("checkinBtn").disabled = ck.busy;
+    fetch(url + (url.indexOf("?") >= 0 ? "&" : "?") + "t=" + Date.now()).then(function (r) { return r.json(); }).then(function (st) {
+      ck.status = st;
+      var days = arr(st.days).map(function (d) { return d.charAt(0).toUpperCase() + d.slice(1); }).join("/");
+      $("checkinStatus").textContent = !st.configured ? "Check-in isn't set up yet." :
+        !st.on ? "Check-in is switched off today." :
+        st.inWindow ? "Check-in is OPEN now (" + st.window + "). Be within " + st.radius + " m of the PT site." :
+        "Check-in opens " + days + " " + st.window + ".";
+      $("checkinCodeWrap").style.display = st.codeRequired === false ? "none" : "";
+      $("checkinHint").innerHTML = st.inWindow ? '<span class="ck-open">Open now</span>' : "tap to expand";
+      if (st.inWindow && !ck.autoOpened) { ck.autoOpened = true; $("checkin").open = true; }
+    }).catch(function () { $("checkinStatus").textContent = "Couldn't reach the check-in server. You can still try below."; });
+  }
+  function doCheckin() {
+    var url = ckUrl();
+    var sel = $("checkinCadet");
+    if (!url || ck.busy) return;
+    if (!sel.value) { ckMsg("bad", "Pick your name first."); return; }
+    if (!navigator.geolocation) { ckMsg("bad", "This browser can't share location. Try Safari or Chrome."); return; }
+    ckStore("ckCadet", sel.value);
+    ck.busy = true; $("checkinBtn").disabled = true;
+    ckMsg("info", "📡 Getting your location… allow it if your phone asks.");
+    function done() { ck.busy = false; $("checkinBtn").disabled = false; }
+    navigator.geolocation.getCurrentPosition(function (pos) {
+      ckMsg("info", "Sending check-in…");
+      var body = {
+        cadet: sel.value, name: cadetName(sel.value), code: $("checkinCode").value.trim(), device: ckDevice(),
+        lat: pos.coords.latitude, lng: pos.coords.longitude, acc: pos.coords.accuracy
+      };
+      // text/plain avoids a CORS preflight, which Apps Script can't answer.
+      fetch(url, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(body) })
+        .then(function (r) { return r.json(); })
+        .then(function (res) { ckMsg(res.ok ? "ok" : "bad", res.message || (res.ok ? "Checked in." : "Check-in failed.")); if (res.ok) $("checkinCode").value = ""; })
+        .catch(function () { ckMsg("bad", "Couldn't reach the check-in server. Check your signal and try again."); })
+        .then(done);
+    }, function (err) {
+      ckMsg("bad", err && err.code === 1 ?
+        "Location is blocked. Turn on Location for your browser (iPhone: Settings > Privacy > Location Services > Safari Websites), then try again." :
+        "Couldn't get your location. Step outside, wait a few seconds, and try again.");
+      done();
+    }, { enableHighAccuracy: true, timeout: 20000, maximumAge: 0 });
+  }
+
   // ---------- loading ----------
   var SECTIONS = [
     { keys: ["settings"], el: "contactsBody", fn: renderSettings },
+    { keys: ["settings", "cadets"], el: "checkinResult", fn: renderCheckin },
     { keys: ["announcements"], el: "announcementsBody", fn: renderAnnouncements },
     { keys: ["leaders"], el: "leadersBody", fn: renderLeaders },
     { keys: ["resources"], el: "resourcesBody", fn: renderResources },
@@ -487,6 +560,7 @@
   $("woCadet").addEventListener("change", safe(renderWorkouts));
   $("leadStatus").addEventListener("change", safe(renderLeads));
   $("leadOwner").addEventListener("change", safe(renderLeads));
+  $("checkinBtn").addEventListener("click", safe(doCheckin));
 
   loadAll().then(function () {
     openFromHash();
