@@ -15,7 +15,8 @@
     aft: "data/aft-scores.json",
     workouts: "data/workouts.json",
     leaders: "data/cadet-leaders.json",
-    resources: "data/resources.json"
+    resources: "data/resources.json",
+    leads: "data/leads.json"
   };
   var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   var MONTHS_LONG = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -399,12 +400,48 @@
     $("woBody").innerHTML = html;
   }
 
+  // ---------- recruiting leads ----------
+  var CLOSED = ["contracted", "not interested"];
+  function setupLeadPickers() {
+    var L = D.leads || {}, leads = arr(L.leads);
+    var statuses = arr(L.statuses).length ? arr(L.statuses) : [];
+    leads.forEach(function (x) { if (x.status && statuses.indexOf(x.status) < 0) statuses.push(x.status); });
+    fillSelect($("leadStatus"), [{ value: "__open", label: "All open leads" }, { value: "", label: "All leads" }]
+      .concat(statuses.map(function (st) { return { value: st, label: st }; })), true);
+    var owners = [];
+    leads.forEach(function (x) { if (x.owner && owners.indexOf(x.owner) < 0) owners.push(x.owner); });
+    fillSelect($("leadOwner"), [{ value: "", label: "Everyone" }].concat(owners.sort().map(function (o) { return { value: o, label: o }; })), true);
+  }
+  function renderLeads() {
+    var L = D.leads || {}, leads = arr(L.leads), st = $("leadStatus").value, ow = $("leadOwner").value;
+    var counts = {};
+    leads.forEach(function (x) { var k = x.status || "New"; counts[k] = (counts[k] || 0) + 1; });
+    var open = leads.filter(function (x) { return CLOSED.indexOf(String(x.status || "").toLowerCase()) < 0; }).length;
+    $("leadsSummary").innerHTML = '<div class="card"><div class="meta">Open leads</div><h4>' + open + '</h4></div>' +
+      '<div class="card"><div class="meta">Contracted</div><h4>' + (counts["Contracted"] || 0) + "</h4></div>" +
+      '<div class="card"><div class="meta">Total</div><h4>' + leads.length + "</h4></div>";
+    var rows = leads.filter(function (x) {
+      var s = String(x.status || "");
+      if (st === "__open" && CLOSED.indexOf(s.toLowerCase()) >= 0) return false;
+      if (st && st !== "__open" && s !== st) return false;
+      return !ow || x.owner === ow;
+    }).sort(function (a, b) { return String(a.nextDate || "9999").localeCompare(String(b.nextDate || "9999")); });
+    if (!rows.length) { $("leadsBody").innerHTML = empty(leads.length ? "No leads match this filter." : "No leads yet."); return; }
+    $("leadsBody").innerHTML = '<div class="cards">' + rows.map(function (x) {
+      var low = String(x.status || "").toLowerCase(), closed = CLOSED.indexOf(low) >= 0;
+      return '<div class="card"><h4>' + esc(x.name) + ' <span class="tag' + (low === "contracted" ? " win" : closed ? " off" : "") + '">' + esc(x.status || "New") +
+        '</span></h4><div class="meta">' + [x.source ? "Source: " + esc(x.source) : "", x.owner ? "Owner: " + esc(x.owner) : ""].filter(Boolean).join(" · ") + "</div>" +
+        (x.nextStep ? "<div>➡️ " + esc(x.nextStep) + (x.nextDate ? ' <span class="muted small">by ' + fmtDate(x.nextDate) + "</span>" : "") + "</div>" : "") + "</div>";
+    }).join("") + "</div>";
+  }
+
   // ---------- loading ----------
   var SECTIONS = [
     { keys: ["settings"], el: "contactsBody", fn: renderSettings },
     { keys: ["announcements"], el: "announcementsBody", fn: renderAnnouncements },
     { keys: ["leaders"], el: "leadersBody", fn: renderLeaders },
     { keys: ["resources"], el: "resourcesBody", fn: renderResources },
+    { keys: ["leads"], el: "leadsBody", fn: function () { setupLeadPickers(); renderLeads(); } },
     { keys: ["events"], el: "upcomingBody", fn: function () { renderUpcoming(); renderCalendar(); } },
     { keys: ["pt"], el: "ptBody", fn: renderPT },
     { keys: ["lab"], el: "labBody", fn: renderLab },
@@ -448,6 +485,8 @@
   $("aftPick").addEventListener("change", safe(renderAft));
   $("woPick").addEventListener("change", safe(renderWorkouts));
   $("woCadet").addEventListener("change", safe(renderWorkouts));
+  $("leadStatus").addEventListener("change", safe(renderLeads));
+  $("leadOwner").addEventListener("change", safe(renderLeads));
 
   loadAll().then(function () {
     openFromHash();

@@ -11,7 +11,8 @@ Live site: https://accraw3-lang.github.io/MSU-ROTC-Dashboard/
 3. Dates are always `YYYY-MM-DD`. Times are 24-hour strings like `"0630"`. `weekOf` is always the **Monday** of that week.
 4. No PII beyond what the user provides. Never add phone numbers, emails, DoD IDs, or grades for cadets unless the PMS/cadre explicitly says to. Cadets are referenced by `id` (from `cadets.json`) everywhere else.
 5. Commit straight to `main` with a short message describing the change (e.g. "Add PT plan for week of 2027-01-18"). The site updates in about 1 minute.
-6. If a request is ambiguous (which week? which test?), ask before editing.
+6. **Never put readiness data on this site** (contract status, medical, GPA, individual readiness). The site is public. Those live in the cadre's SharePoint tracker.
+7. If a request is ambiguous (which week? which test?), ask before editing.
 
 ## Where everything lives
 
@@ -25,6 +26,7 @@ Live site: https://accraw3-lang.github.io/MSU-ROTC-Dashboard/
 | 🥁 Battle rhythm | `data/battle-rhythm.json` | `{effective, notes, days: [{day, items: [{time, event, who, location}]}]}` |
 | 📚 TNG Resources (expandable; first link in top nav) | `data/resources.json` | list of groups `{group, items: [{pub, title, url}]}` |
 | 🎖️ Cadet Leaders (expandable, under announcements) | `data/cadet-leaders.json` | list of `{role, name, email}` |
+| 📈 Recruiting lead tracker | `data/leads.json` | `{statuses: [..], leads: [{name, source, owner, status, nextStep, nextDate?}]}`. **name = first name or initials only. Never add phone numbers, emails, addresses, or high school + full name.** |
 | Cadet roster (for dropdowns) | `data/cadets.json` | list of `{id, name, msLevel, platoon}` |
 | 🏅 AFT scores | `data/aft-scores.json` | `{events: [...], note, tests: [{date, label, type, results: [{cadet, mdl:{raw,pts}, hrp:{..}, sdc:{..}, plk:{..}, 2mr:{..}}]}]}` |
 | 🏋️ Named workouts | `data/workouts.json` | `{workouts: [{name, description, details: ["one line per step", "" = blank spacer, lines ending ":" show bold], scoreType, unit, lowerIsBetter, results: [{cadet, date, result, notes}]}]}` |
@@ -47,6 +49,8 @@ Live site: https://accraw3-lang.github.io/MSU-ROTC-Dashboard/
 - "Record the Jan 23 diagnostic AFT: Cadet Alpha MDL 310/94, HRP 50/90, ..."
 - "Log Murph results from today: Alpha 40:10, Bravo 45:00."
 - "Make 'Ruck March 12-Mile' a new named workout, timed, lower is better."
+- "New lead: J.S., met at the career fair, CPT Butcher owns it, next step is a campus visit by Feb 1."
+- "Mark lead J.S. as Applied."
 
 ## Layout or feature changes
 Only when asked. Keep it a single phone-friendly page with no build step and no frameworks. Every renderer in `assets/app.js` must escape data with `esc()` and tolerate missing fields.

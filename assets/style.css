@@ -96,3 +96,8 @@ details.expand-section[open]>summary{margin-bottom:12px}
 .res-pub{flex:0 0 auto;min-width:92px;font-weight:800;color:var(--primary);font-size:.85rem}
 .res-title{flex:1 1 auto;font-size:.9rem}
 .res-go{color:var(--muted)}
+.lead-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.lead-summary .card{text-align:center;padding:10px 6px}
+.lead-summary h4{font-size:1.4rem;color:var(--primary);margin:2px 0 0}
+.tag.win{background:#1E7B34;color:#fff}
+.tag.off{background:#E3E6EA;color:#56627A}

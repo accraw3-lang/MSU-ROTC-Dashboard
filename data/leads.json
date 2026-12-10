@@ -1,0 +1,12 @@
+{
+  "statuses": [
+    "New",
+    "Contacted",
+    "Interested",
+    "Visit Scheduled",
+    "Applied",
+    "Contracted",
+    "Not Interested"
+  ],
+  "leads": []
+}
