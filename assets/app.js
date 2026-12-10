@@ -486,7 +486,7 @@
   function ckMsg(kind, text) { $("checkinResult").innerHTML = '<div class="ck-msg ' + kind + '">' + esc(text) + "</div>"; }
   function renderCheckin() {
     var url = ckUrl();
-    var list = arr(D.cadets).slice().sort(function (a, b) { return String(a.name).localeCompare(String(b.name)); });
+    var list = arr(D.cadets).filter(function (c) { return String(c.msLevel || "").toLowerCase() !== "cadre"; }).sort(function (a, b) { return String(a.name).localeCompare(String(b.name)); });
     fillSelect($("checkinCadet"), [{ value: "", label: "Select your name…" }].concat(list.map(function (c) {
       return { value: c.id, label: c.name + (c.msLevel ? " (" + c.msLevel + ")" : "") };
     })), true);
