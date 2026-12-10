@@ -3,10 +3,296 @@
     {
       "name": "Eagle Fitness Assessment",
       "description": "",
-      "scoreType": "",
-      "unit": "",
-      "lowerIsBetter": false,
-      "results": [],
+      "scoreType": "time",
+      "unit": "total time (mm:ss)",
+      "lowerIsBetter": true,
+      "results": [
+        {
+          "cadet": "cecil-hayden",
+          "date": "2026-09-04",
+          "result": "15:30",
+          "parts": {
+            "1st Portion": "15:30",
+            "5K": "N/A"
+          },
+          "notes": "No 5K",
+          "incomplete": true
+        },
+        {
+          "cadet": "smith",
+          "date": "2026-09-04",
+          "result": "22:12",
+          "parts": {
+            "1st Portion": "22:12",
+            "5K": "N/A"
+          },
+          "notes": "No 5K",
+          "incomplete": true
+        },
+        {
+          "cadet": "josie",
+          "date": "2026-09-04",
+          "result": "25:41",
+          "parts": {
+            "1st Portion": "25:41",
+            "5K": "N/A"
+          },
+          "notes": "No 5K",
+          "incomplete": true
+        },
+        {
+          "cadet": "enriquez",
+          "date": "2026-09-04",
+          "result": "32:46",
+          "parts": {
+            "1st Portion": "32:46",
+            "5K": "N/A"
+          },
+          "notes": "No 5K",
+          "incomplete": true
+        },
+        {
+          "cadet": "mattingly-lyla",
+          "date": "2026-09-04",
+          "result": "36:48",
+          "parts": {
+            "1st Portion": "12:39",
+            "5K": "24:09"
+          },
+          "notes": ""
+        },
+        {
+          "cadet": "hannah",
+          "date": "2026-09-04",
+          "result": "37:12",
+          "parts": {
+            "1st Portion": "37:12",
+            "5K": "N/A"
+          },
+          "notes": "No 5K",
+          "incomplete": true
+        },
+        {
+          "cadet": "williams-roy",
+          "date": "2026-09-04",
+          "result": "37:24",
+          "parts": {
+            "1st Portion": "12:31",
+            "5K": "24:53"
+          },
+          "notes": ""
+        },
+        {
+          "cadet": "potter-charles",
+          "date": "2026-09-04",
+          "result": "37:49",
+          "parts": {
+            "1st Portion": "12:02",
+            "5K": "25:47"
+          },
+          "notes": ""
+        },
+        {
+          "cadet": "mills-ashton",
+          "date": "2026-09-04",
+          "result": "39:28",
+          "parts": {
+            "1st Portion": "13:38",
+            "5K": "25:50"
+          },
+          "notes": ""
+        },
+        {
+          "cadet": "kilby-thomas",
+          "date": "2026-09-04",
+          "result": "40:18",
+          "parts": {
+            "1st Portion": "13:28",
+            "5K": "26:50"
+          },
+          "notes": ""
+        },
+        {
+          "cadet": "whitaker-tucker",
+          "date": "2026-09-04",
+          "result": "41:39",
+          "parts": {
+            "1st Portion": "13:00",
+            "5K": "28:39"
+          },
+          "notes": ""
+        },
+        {
+          "cadet": "spires-taylor",
+          "date": "2026-09-04",
+          "result": "41:43",
+          "parts": {
+            "1st Portion": "13:03",
+            "5K": "28:40"
+          },
+          "notes": ""
+        },
+        {
+          "cadet": "varney-grant",
+          "date": "2026-09-04",
+          "result": "41:47",
+          "parts": {
+            "1st Portion": "13:05",
+            "5K": "28:42"
+          },
+          "notes": ""
+        },
+        {
+          "cadet": "hughes-trevan",
+          "date": "2026-09-04",
+          "result": "42:13",
+          "parts": {
+            "1st Portion": "14:57",
+            "5K": "27:16"
+          },
+          "notes": ""
+        },
+        {
+          "cadet": "fitzgerald-paul",
+          "date": "2026-09-04",
+          "result": "42:41",
+          "parts": {
+            "1st Portion": "13:11",
+            "5K": "29:30"
+          },
+          "notes": ""
+        },
+        {
+          "cadet": "shannon-chloe",
+          "date": "2026-09-04",
+          "result": "44:12",
+          "parts": {
+            "1st Portion": "14:51",
+            "5K": "29:21"
+          },
+          "notes": ""
+        },
+        {
+          "cadet": "mckenzie-jacob",
+          "date": "2026-09-04",
+          "result": "47:58",
+          "parts": {
+            "1st Portion": "15:09",
+            "5K": "32:49"
+          },
+          "notes": ""
+        },
+        {
+          "cadet": "kilby-charles",
+          "date": "2026-09-04",
+          "result": "48:11",
+          "parts": {
+            "1st Portion": "13:21",
+            "5K": "34:50"
+          },
+          "notes": ""
+        },
+        {
+          "cadet": "schoultheis-matthew",
+          "date": "2026-09-04",
+          "result": "48:42",
+          "parts": {
+            "1st Portion": "15:41",
+            "5K": "33:01"
+          },
+          "notes": ""
+        },
+        {
+          "cadet": "weber-megan",
+          "date": "2026-09-04",
+          "result": "51:09",
+          "parts": {
+            "1st Portion": "17:15",
+            "5K": "33:54"
+          },
+          "notes": ""
+        },
+        {
+          "cadet": "polk-emmalee",
+          "date": "2026-09-04",
+          "result": "51:55",
+          "parts": {
+            "1st Portion": "15:30",
+            "5K": "36:25"
+          },
+          "notes": ""
+        },
+        {
+          "cadet": "suiter-allyah",
+          "date": "2026-09-04",
+          "result": "52:57",
+          "parts": {
+            "1st Portion": "14:49",
+            "5K": "38:08"
+          },
+          "notes": ""
+        },
+        {
+          "cadet": "caudill-ben",
+          "date": "2026-09-04",
+          "result": "54:36",
+          "parts": {
+            "1st Portion": "18:54",
+            "5K": "35:42"
+          },
+          "notes": ""
+        },
+        {
+          "cadet": "campbell",
+          "date": "2026-09-04",
+          "result": "55:27",
+          "parts": {
+            "1st Portion": "14:28",
+            "5K": "40:59"
+          },
+          "notes": ""
+        },
+        {
+          "cadet": "gullet-bobby",
+          "date": "2026-09-04",
+          "result": "60:38",
+          "parts": {
+            "1st Portion": "19:40",
+            "5K": "40:58"
+          },
+          "notes": ""
+        },
+        {
+          "cadet": "whit",
+          "date": "2026-09-04",
+          "result": "64:18",
+          "parts": {
+            "1st Portion": "20:01",
+            "5K": "44:17"
+          },
+          "notes": ""
+        },
+        {
+          "cadet": "sparks-kaden",
+          "date": "2026-09-04",
+          "result": "66:49",
+          "parts": {
+            "1st Portion": "21:51",
+            "5K": "44:58"
+          },
+          "notes": ""
+        },
+        {
+          "cadet": "ison-braxton",
+          "date": "2026-09-04",
+          "result": "69:02",
+          "parts": {
+            "1st Portion": "18:09",
+            "5K": "50:53"
+          },
+          "notes": ""
+        }
+      ],
       "details": [
         "Time Starts:",
         "800m Run",
@@ -19,15 +305,164 @@
         "Note Completion time of first portion but leave clock running.",
         "",
         "At 25-min mark on workout time begin 5K Run."
+      ],
+      "columns": [
+        "1st Portion",
+        "5K"
       ]
     },
     {
       "name": "Engine Test",
       "description": "",
-      "scoreType": "",
-      "unit": "",
-      "lowerIsBetter": false,
-      "results": [],
+      "scoreType": "time",
+      "unit": "time (mm:ss)",
+      "lowerIsBetter": true,
+      "results": [
+        {
+          "cadet": "crawford-adam",
+          "date": "2026-08-31",
+          "result": "8:07",
+          "notes": "Cadre"
+        },
+        {
+          "cadet": "kilby-thomas",
+          "date": "2026-08-31",
+          "result": "8:57",
+          "notes": ""
+        },
+        {
+          "cadet": "potter-charles",
+          "date": "2026-08-31",
+          "result": "9:05",
+          "notes": ""
+        },
+        {
+          "cadet": "cecil-hayden",
+          "date": "2026-08-31",
+          "result": "9:05",
+          "notes": ""
+        },
+        {
+          "cadet": "hughes-trevan",
+          "date": "2026-08-31",
+          "result": "9:07",
+          "notes": ""
+        },
+        {
+          "cadet": "whitaker-tucker",
+          "date": "2026-08-31",
+          "result": "9:10",
+          "notes": ""
+        },
+        {
+          "cadet": "butcher-herb",
+          "date": "2026-08-31",
+          "result": "9:15",
+          "notes": "Cadre"
+        },
+        {
+          "cadet": "fitzgerald-paul",
+          "date": "2026-08-31",
+          "result": "9:37",
+          "notes": ""
+        },
+        {
+          "cadet": "schoultheis-matthew",
+          "date": "2026-08-31",
+          "result": "9:41",
+          "notes": ""
+        },
+        {
+          "cadet": "williams-roy",
+          "date": "2026-08-31",
+          "result": "9:44",
+          "notes": ""
+        },
+        {
+          "cadet": "varney-grant",
+          "date": "2026-08-31",
+          "result": "9:51",
+          "notes": ""
+        },
+        {
+          "cadet": "mills-ashton",
+          "date": "2026-08-31",
+          "result": "10:14",
+          "notes": ""
+        },
+        {
+          "cadet": "kilby-charles",
+          "date": "2026-08-31",
+          "result": "10:15",
+          "notes": ""
+        },
+        {
+          "cadet": "mckenzie-jacob",
+          "date": "2026-08-31",
+          "result": "10:52",
+          "notes": ""
+        },
+        {
+          "cadet": "peck",
+          "date": "2026-08-31",
+          "result": "10:56",
+          "notes": ""
+        },
+        {
+          "cadet": "shannon-chloe",
+          "date": "2026-08-31",
+          "result": "11:01",
+          "notes": ""
+        },
+        {
+          "cadet": "perrot",
+          "date": "2026-08-31",
+          "result": "12:33",
+          "notes": ""
+        },
+        {
+          "cadet": "polk-emmalee",
+          "date": "2026-08-31",
+          "result": "13:10",
+          "notes": ""
+        },
+        {
+          "cadet": "caudill-ben",
+          "date": "2026-08-31",
+          "result": "13:13",
+          "notes": ""
+        },
+        {
+          "cadet": "hughes-kobe",
+          "date": "2026-08-31",
+          "result": "13:13",
+          "notes": ""
+        },
+        {
+          "cadet": "sparks-kaden",
+          "date": "2026-08-31",
+          "result": "13:50",
+          "notes": ""
+        },
+        {
+          "cadet": "weber-megan",
+          "date": "2026-08-31",
+          "result": "14:10",
+          "notes": ""
+        },
+        {
+          "cadet": "yates-scott",
+          "date": "2026-08-31",
+          "result": "14:27",
+          "notes": ""
+        },
+        {
+          "cadet": "ison-braxton",
+          "date": "2026-08-31",
+          "result": "14:30",
+          "notes": ""
+        }
+      ],
       "details": [
         "3RDS For Time",
         "400m Run",

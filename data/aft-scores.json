@@ -1,34 +1,33 @@
 {
   "events": [
-    { "key": "mdl", "name": "3-Rep Max Deadlift", "unit": "lbs" },
-    { "key": "hrp", "name": "Hand-Release Push-Up", "unit": "reps" },
-    { "key": "sdc", "name": "Sprint-Drag-Carry", "unit": "m:ss", "lowerIsBetter": true },
-    { "key": "plk", "name": "Plank", "unit": "m:ss" },
-    { "key": "2mr", "name": "2-Mile Run", "unit": "mm:ss", "lowerIsBetter": true }
-  ],
-  "note": "Enter the raw result and the points from the official AFT scoring table (0-100 per event). The total is added up automatically.",
-  "tests": [
     {
-      "date": "2026-10-15",
-      "label": "Fall Record AFT",
-      "type": "record",
-      "results": [
-        { "cadet": "c01", "mdl": { "raw": "300", "pts": 92 }, "hrp": { "raw": "48", "pts": 88 }, "sdc": { "raw": "1:45", "pts": 90 }, "plk": { "raw": "3:20", "pts": 91 }, "2mr": { "raw": "14:10", "pts": 89 } },
-        { "cadet": "c02", "mdl": { "raw": "250", "pts": 85 }, "hrp": { "raw": "40", "pts": 80 }, "sdc": { "raw": "1:58", "pts": 82 }, "plk": { "raw": "2:50", "pts": 84 }, "2mr": { "raw": "15:30", "pts": 80 } },
-        { "cadet": "c03", "mdl": { "raw": "220", "pts": 78 }, "hrp": { "raw": "35", "pts": 75 }, "sdc": { "raw": "2:05", "pts": 76 }, "plk": { "raw": "2:30", "pts": 78 }, "2mr": { "raw": "16:20", "pts": 74 } },
-        { "cadet": "c04", "mdl": { "raw": "200", "pts": 72 }, "hrp": { "raw": "30", "pts": 70 }, "sdc": { "raw": "2:15", "pts": 70 }, "plk": { "raw": "2:15", "pts": 72 }, "2mr": { "raw": "17:00", "pts": 70 } },
-        { "cadet": "c05", "mdl": { "raw": "180", "pts": 66 }, "hrp": { "raw": "25", "pts": 64 }, "sdc": { "raw": "2:30", "pts": 63 }, "plk": { "raw": "2:00", "pts": 66 }, "2mr": { "raw": "18:10", "pts": 63 } }
-      ]
+      "key": "mdl",
+      "name": "3-Rep Max Deadlift",
+      "unit": "lbs"
     },
     {
-      "date": "2026-09-10",
-      "label": "Fall Diagnostic AFT",
-      "type": "diagnostic",
-      "results": [
-        { "cadet": "c01", "mdl": { "raw": "280", "pts": 88 }, "hrp": { "raw": "44", "pts": 84 }, "sdc": { "raw": "1:50", "pts": 87 }, "plk": { "raw": "3:05", "pts": 88 }, "2mr": { "raw": "14:40", "pts": 85 } },
-        { "cadet": "c02", "mdl": { "raw": "240", "pts": 82 }, "hrp": { "raw": "36", "pts": 76 }, "sdc": { "raw": "2:02", "pts": 79 }, "plk": { "raw": "2:40", "pts": 81 }, "2mr": { "raw": "16:00", "pts": 76 } },
-        { "cadet": "c05", "mdl": { "raw": "160", "pts": 60 }, "hrp": { "raw": "20", "pts": 60 }, "sdc": { "raw": "2:40", "pts": 60 }, "plk": { "raw": "1:45", "pts": 61 }, "2mr": { "raw": "19:00", "pts": 60 } }
-      ]
+      "key": "hrp",
+      "name": "Hand-Release Push-Up",
+      "unit": "reps"
+    },
+    {
+      "key": "sdc",
+      "name": "Sprint-Drag-Carry",
+      "unit": "m:ss",
+      "lowerIsBetter": true
+    },
+    {
+      "key": "plk",
+      "name": "Plank",
+      "unit": "m:ss"
+    },
+    {
+      "key": "2mr",
+      "name": "2-Mile Run",
+      "unit": "mm:ss",
+      "lowerIsBetter": true
     }
-  ]
+  ],
+  "note": "Enter the raw result and the points from the official AFT scoring table (0-100 per event). The total is added up automatically.",
+  "tests": []
 }

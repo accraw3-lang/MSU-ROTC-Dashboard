@@ -370,33 +370,66 @@
         (w.description ? '<p class="muted">' + esc(w.description) + "</p>" : "") + body + "</details>";
     }).join("");
   }
+  function cadetMs(id) {
+    var c = arr(D.cadets).find(function (x) { return x.id === id; });
+    return c ? c.msLevel || "" : "";
+  }
+  function fmtSecs(n) {
+    n = Math.round(n); var h = Math.floor(n / 3600), m = Math.floor((n % 3600) / 60), sec = n % 60;
+    return (h ? h + ":" + String(m).padStart(2, "0") : m) + ":" + String(sec).padStart(2, "0");
+  }
   function renderWorkouts() {
     var list = arr((D.workouts || {}).workouts), wo = list[+$("woPick").value], who = $("woCadet").value;
     if (!wo) { $("woBody").innerHTML = empty("No named workouts yet."); return; }
-    var lower = !!wo.lowerIsBetter;
-    var rows = arr(wo.results).filter(function (r) { return !who || r.cadet === who; });
+    var lower = !!wo.lowerIsBetter, cols = arr(wo.columns);
+    function better(a, b) { // true if result a beats b
+      if (!!a.incomplete !== !!b.incomplete) return !a.incomplete;
+      var x = toNum(a.result), y = toNum(b.result);
+      return lower ? x < y : x > y;
+    }
+    var rows = arr(wo.results).filter(function (r) { return isFinite(toNum(r.result)) && (!who || r.cadet === who); });
     if (who) rows.sort(function (a, b) { return String(b.date).localeCompare(String(a.date)); });
     else {
-      // best result per cadet
       var best = {};
-      rows.forEach(function (r) {
-        var v = toNum(r.result), cur = best[r.cadet];
-        if (!isFinite(v)) return;
-        if (!cur || (lower ? v < toNum(cur.result) : v > toNum(cur.result))) best[r.cadet] = r;
-      });
-      rows = Object.keys(best).map(function (k) { return best[k]; }).sort(function (a, b) {
-        return lower ? toNum(a.result) - toNum(b.result) : toNum(b.result) - toNum(a.result);
-      });
+      rows.forEach(function (r) { if (!best[r.cadet] || better(r, best[r.cadet])) best[r.cadet] = r; });
+      rows = Object.keys(best).map(function (k) { return best[k]; }).sort(function (a, b) { return better(a, b) ? -1 : better(b, a) ? 1 : 0; });
     }
     var scoring = wo.unit || wo.scoreType;
+    var dates = arr(wo.results).map(function (r) { return r.date; }).filter(Boolean).sort();
     var html = '<div class="card" style="margin-bottom:10px"><h4>' + esc(wo.name) + " results</h4>" +
-      '<div class="meta">' + (scoring ? "Scored by " + esc(scoring) + " · " + (lower ? "lower is better" : "higher is better") : "Scoring to be added") + "</div></div>";
+      '<div class="meta">' + (scoring ? "Scored by " + esc(scoring) + " · " + (lower ? "lower is better" : "higher is better") : "Scoring to be added") +
+      (dates.length && !who ? " · last tested " + fmtDate(dates[dates.length - 1]) : "") + "</div></div>";
+    if (!who && rows.length) {
+      // average of complete results by MS level (cadre excluded)
+      var groups = {}, all = [];
+      rows.forEach(function (r) {
+        var ms = cadetMs(r.cadet), v = toNum(r.result);
+        if (r.incomplete || ms === "Cadre" || !isFinite(v)) return;
+        all.push(v); (groups[ms] = groups[ms] || []).push(v);
+      });
+      var avg = function (xs) { return fmtSecs(xs.reduce(function (s, x) { return s + x; }, 0) / xs.length); };
+      if (all.length && String(wo.scoreType).toLowerCase() === "time") {
+        html += '<div class="lead-summary wo-avg"><div class="card"><div class="meta">Cadet avg</div><h4>' + avg(all) + "</h4></div>" +
+          ["MS IV", "MS III", "MS II", "MS I"].filter(function (k) { return groups[k]; }).map(function (k) {
+            return '<div class="card"><div class="meta">' + k + " avg</div><h4>" + avg(groups[k]) + "</h4></div>";
+          }).join("") + "</div>";
+      }
+    }
     if (!rows.length) html += empty(who ? "No results for this cadet yet." : "No results yet.");
-    else html += '<div class="table-wrap"><table><tr>' + (who ? "" : "<th>Cadet</th>") + "<th>Result</th><th>Date</th><th class=\"wrap\">Notes</th></tr>" +
-      rows.map(function (r, i) {
-        return '<tr class="' + (who ? "" : "rank" + (i + 1)) + '">' + (who ? "" : "<td>" + esc(cadetName(r.cadet)) + "</td>") +
-          '<td class="total">' + esc(r.result) + "</td><td>" + fmtDate(r.date) + '</td><td class="wrap">' + esc(r.notes) + "</td></tr>";
-      }).join("") + "</table></div>";
+    else {
+      var rank = 0;
+      html += '<div class="table-wrap"><table><tr>' + (who ? "<th>Date</th>" : "<th>Name</th><th>MS</th>") + "<th>Result</th>" +
+        cols.map(function (c) { return "<th>" + esc(c) + "</th>"; }).join("") + '<th class="wrap">Notes</th></tr>' +
+        rows.map(function (r) {
+          var cadre = cadetMs(r.cadet) === "Cadre";
+          var cls = !who && !cadre && !r.incomplete ? "rank" + (++rank) : "";
+          return '<tr class="' + cls + (cadre ? " cadre" : "") + '">' +
+            (who ? "<td>" + fmtDate(r.date) + "</td>" : "<td>" + esc(cadetName(r.cadet)) + "</td><td>" + esc(cadetMs(r.cadet).replace("MS ", "")) + "</td>") +
+            '<td class="total">' + esc(r.result) + "</td>" +
+            cols.map(function (c) { return "<td>" + esc((r.parts || {})[c] || "") + "</td>"; }).join("") +
+            '<td class="wrap">' + esc(r.notes) + "</td></tr>";
+        }).join("") + "</table></div>";
+    }
     $("woBody").innerHTML = html;
   }
 

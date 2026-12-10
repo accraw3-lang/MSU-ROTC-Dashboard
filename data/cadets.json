@@ -1,7 +1,206 @@
 [
-  { "id": "c01", "name": "Cadet Alpha", "msLevel": "MS IV", "platoon": "1st PLT" },
-  { "id": "c02", "name": "Cadet Bravo", "msLevel": "MS III", "platoon": "1st PLT" },
-  { "id": "c03", "name": "Cadet Charlie", "msLevel": "MS III", "platoon": "2nd PLT" },
-  { "id": "c04", "name": "Cadet Delta", "msLevel": "MS II", "platoon": "2nd PLT" },
-  { "id": "c05", "name": "Cadet Echo", "msLevel": "MS I", "platoon": "1st PLT" }
+  {
+    "id": "campbell",
+    "name": "Campbell",
+    "msLevel": "MS I",
+    "platoon": ""
+  },
+  {
+    "id": "caudill-ben",
+    "name": "Ben Caudill",
+    "msLevel": "MS III",
+    "platoon": ""
+  },
+  {
+    "id": "cecil-hayden",
+    "name": "Hayden Cecil",
+    "msLevel": "MS IV",
+    "platoon": ""
+  },
+  {
+    "id": "enriquez",
+    "name": "Enriquez",
+    "msLevel": "MS I",
+    "platoon": ""
+  },
+  {
+    "id": "fitzgerald-paul",
+    "name": "Paul Fitzgerald",
+    "msLevel": "MS IV",
+    "platoon": ""
+  },
+  {
+    "id": "gullet-bobby",
+    "name": "Bobby Gullet",
+    "msLevel": "MS I",
+    "platoon": ""
+  },
+  {
+    "id": "hannah",
+    "name": "Hannah",
+    "msLevel": "MS I",
+    "platoon": ""
+  },
+  {
+    "id": "hughes-kobe",
+    "name": "Kobe Hughes",
+    "msLevel": "MS III",
+    "platoon": ""
+  },
+  {
+    "id": "hughes-trevan",
+    "name": "Trevan Hughes",
+    "msLevel": "MS IV",
+    "platoon": ""
+  },
+  {
+    "id": "ison-braxton",
+    "name": "Braxton Ison",
+    "msLevel": "MS I",
+    "platoon": ""
+  },
+  {
+    "id": "josie",
+    "name": "Josie",
+    "msLevel": "MS I",
+    "platoon": ""
+  },
+  {
+    "id": "kilby-charles",
+    "name": "Charles Kilby",
+    "msLevel": "MS I",
+    "platoon": ""
+  },
+  {
+    "id": "kilby-thomas",
+    "name": "Thomas Kilby",
+    "msLevel": "MS III",
+    "platoon": ""
+  },
+  {
+    "id": "mattingly-lyla",
+    "name": "Lyla Mattingly",
+    "msLevel": "MS IV",
+    "platoon": ""
+  },
+  {
+    "id": "mckenzie-jacob",
+    "name": "Jacob McKenzie",
+    "msLevel": "MS II",
+    "platoon": ""
+  },
+  {
+    "id": "mills-ashton",
+    "name": "Ashton Mills",
+    "msLevel": "MS III",
+    "platoon": ""
+  },
+  {
+    "id": "peck",
+    "name": "Peck",
+    "msLevel": "MS I",
+    "platoon": ""
+  },
+  {
+    "id": "perrot",
+    "name": "Perrot",
+    "msLevel": "MS I",
+    "platoon": ""
+  },
+  {
+    "id": "polk-emmalee",
+    "name": "Emmalee Polk",
+    "msLevel": "MS II",
+    "platoon": ""
+  },
+  {
+    "id": "potter-charles",
+    "name": "Charles Potter",
+    "msLevel": "MS IV",
+    "platoon": ""
+  },
+  {
+    "id": "schoultheis-matthew",
+    "name": "Matthew Schoultheis",
+    "msLevel": "MS II",
+    "platoon": ""
+  },
+  {
+    "id": "shannon-chloe",
+    "name": "Chloe Shannon",
+    "msLevel": "MS III",
+    "platoon": ""
+  },
+  {
+    "id": "smith",
+    "name": "Smith",
+    "msLevel": "MS I",
+    "platoon": ""
+  },
+  {
+    "id": "sparks-kaden",
+    "name": "Kaden Sparks",
+    "msLevel": "MS II",
+    "platoon": ""
+  },
+  {
+    "id": "spires-taylor",
+    "name": "Taylor Spires",
+    "msLevel": "MS IV",
+    "platoon": ""
+  },
+  {
+    "id": "suiter-allyah",
+    "name": "Allyah Suiter",
+    "msLevel": "MS II",
+    "platoon": ""
+  },
+  {
+    "id": "varney-grant",
+    "name": "Grant Varney",
+    "msLevel": "MS III",
+    "platoon": ""
+  },
+  {
+    "id": "weber-megan",
+    "name": "Megan Weber",
+    "msLevel": "MS II",
+    "platoon": ""
+  },
+  {
+    "id": "whit",
+    "name": "Whit",
+    "msLevel": "MS I",
+    "platoon": ""
+  },
+  {
+    "id": "whitaker-tucker",
+    "name": "Tucker Whitaker",
+    "msLevel": "MS III",
+    "platoon": ""
+  },
+  {
+    "id": "williams-roy",
+    "name": "Roy Williams",
+    "msLevel": "MS III",
+    "platoon": ""
+  },
+  {
+    "id": "yates-scott",
+    "name": "Scott Yates",
+    "msLevel": "MS II",
+    "platoon": ""
+  },
+  {
+    "id": "butcher-herb",
+    "name": "Herb Butcher",
+    "msLevel": "Cadre",
+    "platoon": ""
+  },
+  {
+    "id": "crawford-adam",
+    "name": "Adam Crawford",
+    "msLevel": "Cadre",
+    "platoon": ""
+  }
 ]

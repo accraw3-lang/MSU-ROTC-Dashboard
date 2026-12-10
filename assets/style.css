@@ -109,3 +109,6 @@ input[type=text]{margin-top:4px;font-size:1.1rem;padding:10px;border-radius:10px
 .ck-msg.bad{background:#fdecea;color:var(--danger);border:1px solid #F5B7B1}
 .ck-msg.info{background:#E6EFFA;color:var(--primary)}
 .ck-open{background:#1B8A3A;color:#fff;font-size:.7rem;font-weight:700;padding:2px 8px;border-radius:999px;margin-left:6px;text-transform:uppercase;letter-spacing:.05em}
+.wo-avg{grid-template-columns:repeat(auto-fill,minmax(90px,1fr))}
+.wo-avg h4{font-size:1.05rem}
+tr.cadre td{font-style:italic;color:var(--muted)}
